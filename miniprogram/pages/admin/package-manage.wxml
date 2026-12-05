@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="header">
+    <text class="title">套餐管理</text>
+    <button class="btn-add" bindtap="onAddTap">添加套餐</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{packages.length === 0}}" class="empty">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无套餐</text>
+  </view>
+
+  <view wx:else class="list">
+    <view class="item" wx:for="{{packages}}" wx:key="_id">
+      <view class="item-header">
+        <text class="name">{{item.name}}</text>
+        <text class="status">{{item.status === 'active' ? '上架' : '下架'}}</text>
+      </view>
+      <view class="item-info">
+        <text class="info-item">课时：{{item.hours}}节</text>
+        <text class="info-item">价格：¥{{item.price}}</text>
+        <text wx:if="{{item.originalPrice}}" class="info-item del">原价：¥{{item.originalPrice}}</text>
+      </view>
+      <view wx:if="{{item.description}}" class="desc">{{item.description}}</view>
+      <view class="actions">
+        <button class="btn-edit" bindtap="onEditTap" data-item="{{item}}">编辑</button>
+        <button class="btn-delete" bindtap="onDeleteTap" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <package-edit
+    wx:if="{{showAddDialog}}"
+    editData="{{editData}}"
+    bindclose="onCloseDialog"
+    bindsuccess="onSaveSuccess"
+  ></package-edit>
+</view>

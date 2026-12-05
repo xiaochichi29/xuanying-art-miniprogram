@@ -1,0 +1,117 @@
+<view class="page">
+  <view class="header">
+    <text class="title">在线购课</text>
+  </view>
+
+  <view class="content-wrapper">
+    <view wx:if="{{myStudents.length > 0}}" class="student-select">
+      <text class="label">选择学员：</text>
+      <picker mode="selector" range="{{myStudents}}" range-key="name" value="0" bindchange="onSelectStudent">
+        <view class="picker">
+          <text>{{selectedStudentName || '请选择'}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 优惠券选择 -->
+    <view class="coupon-select" bindtap="onOpenCouponPicker">
+      <text class="label">优惠券：</text>
+      <view class="coupon-value">
+        <text wx:if="{{selectedCoupon}}" class="coupon-text">{{selectedCoupon.couponName}}</text>
+        <text wx:else class="coupon-text">{{couponDisplayText}}</text>
+        <text class="arrow">▼</text>
+      </view>
+      <view wx:if="{{selectedCoupon}}" class="clear-coupon" bindtap="onClearCoupon">×</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{packages.length === 0}}" class="empty">
+      <text class="empty-icon">🎁</text>
+      <text class="empty-text">暂无可购买的套餐</text>
+    </view>
+
+    <view wx:else class="list">
+      <view class="package-item" wx:for="{{packages}}" wx:key="_id" bindtap="onBuyTap" data-pkg="{{item}}">
+        <view class="package-header">
+          <text class="package-name">{{item.name}}</text>
+          <view wx:if="{{item.originalPrice}}" class="tag">特惠</view>
+        </view>
+        
+        <view class="package-hours">
+          <text class="hours">{{item.hours}}</text>
+          <text class="unit">课时</text>
+        </view>
+        
+        <view class="package-price">
+          <text class="symbol">¥</text>
+          <text class="price">{{item.price}}</text>
+          <text wx:if="{{item.originalPrice}}" class="original-price">¥{{item.originalPrice}}</text>
+        </view>
+        
+        <view wx:if="{{item.description}}" class="package-desc">{{item.description}}</view>
+        
+        <view class="package-btn">立即购买</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认弹窗 -->
+  <view wx:if="{{showConfirm}}" class="dialog-mask" bindtap="onCloseConfirm">
+    <view class="dialog" catchtap="stopPropagation">
+      <view class="dialog-title">确认购买</view>
+      <view class="dialog-content">
+        <text>学员：{{selectedStudentName}}</text>
+        <text>套餐：{{selectedPackageName}}</text>
+        <text>课时：{{selectedPackageHours}}节</text>
+        <text wx:if="{{selectedCoupon}}" class="coupon-info">优惠券：{{selectedCoupon.couponName}}</text>
+        <text wx:if="{{selectedCoupon}}" class="price-original">原价：¥{{selectedPackagePrice}}</text>
+        <text class="total">应付：¥{{finalPrice}}</text>
+      </view>
+      <view class="dialog-actions">
+        <button class="btn-cancel" bindtap="onCloseConfirm">取消</button>
+        <button class="btn-confirm" bindtap="onConfirmBuy">确认支付</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券选择弹窗 -->
+  <view wx:if="{{showCouponPicker}}" class="dialog-mask" bindtap="onCloseCouponPicker">
+    <view class="dialog coupon-dialog" catchtap="stopPropagation">
+      <view class="dialog-header">
+        <text class="dialog-title">选择优惠券</text>
+        <text class="dialog-close" bindtap="onCloseCouponPicker">×</text>
+      </view>
+      <scroll-view class="coupon-list" scroll-y>
+        <block wx:if="{{myCoupons.length === 0}}">
+          <view class="empty">
+            <text>暂无可使用的优惠券</text>
+          </view>
+        </block>
+        <block wx:else>
+          <view 
+            class="coupon-item {{selectedCouponId === item._id ? 'selected' : ''}}" 
+            wx:for="{{myCoupons}}" 
+            wx:key="_id"
+            data-coupon="{{item}}"
+            bindtap="onSelectCoupon"
+          >
+            <view class="coupon-left">
+              <text class="coupon-symbol" wx:if="{{item.couponType === 'discount'}}">{{item.couponValue}}折</text>
+              <text class="coupon-symbol" wx:else>¥{{item.couponValue}}</text>
+            </view>
+            <view class="coupon-right">
+              <text class="coupon-name">{{item.couponName}}</text>
+              <text class="coupon-desc" wx:if="{{item.minAmount}}">满{{item.minAmount}}元可用</text>
+              <text class="coupon-date">{{item.startTime}} ~ {{item.endTime}}</text>
+            </view>
+            <view wx:if="{{selectedCouponId === item._id}}" class="check-icon">✓</view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+</view>

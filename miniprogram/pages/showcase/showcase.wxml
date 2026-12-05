@@ -1,0 +1,101 @@
+<view class="showcase-page">
+  <!-- 头部装饰 -->
+  <view class="header-decoration">
+    <view class="decoration-circle decoration-1"></view>
+    <view class="decoration-circle decoration-2"></view>
+    <view class="decoration-circle decoration-3"></view>
+  </view>
+
+  <!-- 顶部标题区 -->
+  <view class="page-header">
+    <text class="welcome-text">欢迎来到</text>
+    <text class="school-name">艺培艺术中心</text>
+    <text class="slogan">发现艺术 · 成就梦想</text>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section" wx:if="{{banners.length > 0}}">
+    <swiper class="banner-swiper" indicator-dots circular autoplay interval="3000" bindchange="onSwiperChange">
+      <swiper-item wx:for="{{banners}}" wx:key="_id" class="banner-item">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill" bindtap="onItemTap" data-item="{{item}}"></image>
+      </swiper-item>
+    </swiper>
+    <view class="banner-pagination">
+      <text class="current">{{swiperCurrent + 1}}</text>
+      <text class="separator">/</text>
+      <text class="total">{{banners.length}}</text>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tab-section">
+    <scroll-view class="tab-scroll" scroll-x show-scrollbar="false">
+      <view class="tab-list">
+        <view 
+          class="tab-item {{currentTab === index ? 'active' : ''}}" 
+          wx:for="{{tabs}}" 
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="switchTab"
+        >
+          <text class="tab-text">{{item}}</text>
+          <view class="tab-line" wx:if="{{currentTab === index}}"></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="content-section">
+    <view wx:if="{{loading}}" class="loading-container">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view wx:elif="{{showcaseList.length === 0}}" class="empty-container">
+      <text class="empty-icon">📷</text>
+      <text class="empty-text">暂无内容</text>
+    </view>
+
+    <view wx:else class="showcase-list">
+      <!-- 双列网格布局 -->
+      <view class="showcase-grid">
+        <view 
+          class="showcase-card {{item.type === 'banner' ? 'full-width' : ''}}" 
+          wx:for="{{showcaseList}}" 
+          wx:key="_id"
+          bindtap="onItemTap"
+          data-item="{{item}}"
+        >
+          <!-- 图片 -->
+          <view class="card-image-wrapper">
+            <image class="card-image" src="{{item.image || item.images[0]}}" mode="aspectFill"></image>
+            <!-- 标签 -->
+            <view class="card-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+          </view>
+          
+          <!-- 信息 -->
+          <view class="card-info">
+            <view class="card-title">{{item.title}}</view>
+            <view class="card-desc" wx:if="{{item.description}}">{{item.description}}</view>
+            <view class="card-meta">
+              <text class="meta-date">{{item.date || item.createTime}}</text>
+              <view class="meta-stats" wx:if="{{item.viewCount || item.likeCount}}">
+                <text class="stat-item" wx:if="{{item.viewCount}}">
+                  <text class="stat-icon">👁️</text>
+                  <text>{{item.viewCount}}</text>
+                </text>
+                <text class="stat-item" wx:if="{{item.likeCount}}">
+                  <text class="stat-icon">❤️</text>
+                  <text>{{item.likeCount}}</text>
+                </text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="footer-decoration"></view>
+</view>

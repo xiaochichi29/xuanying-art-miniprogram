@@ -1,0 +1,85 @@
+<view class="dialog-mask" bindtap="onClose">
+  <view class="dialog-content" catchtap="stopPropagation">
+    <view class="dialog-header">
+      <text class="dialog-title">{{editData ? '编辑套餐' : '添加套餐'}}</text>
+      <text class="dialog-close" bindtap="onClose">×</text>
+    </view>
+    
+    <scroll-view class="dialog-body" scroll-y>
+      <view class="form-item">
+        <text class="label">套餐名称 *</text>
+        <input 
+          class="input" 
+          placeholder="例如：基础班10课时" 
+          value="{{formData.name}}"
+          data-field="name"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">课时数 *</text>
+        <input 
+          class="input" 
+          type="number"
+          placeholder="例如：10" 
+          value="{{formData.hours}}"
+          data-field="hours"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">价格 *</text>
+        <input 
+          class="input" 
+          type="digit"
+          placeholder="例如：999" 
+          value="{{formData.price}}"
+          data-field="price"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">原价（可选）</text>
+        <input 
+          class="input" 
+          type="digit"
+          placeholder="例如：1299" 
+          value="{{formData.originalPrice}}"
+          data-field="originalPrice"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">描述</text>
+        <textarea 
+          class="textarea" 
+          placeholder="描述一下这个套餐" 
+          value="{{formData.description}}"
+          data-field="description"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">排序值</text>
+        <input 
+          class="input" 
+          type="number"
+          placeholder="数字越大越靠前" 
+          value="{{formData.sort}}"
+          data-field="sort"
+          bindinput="onInput"
+        />
+      </view>
+    </scroll-view>
+
+    <view class="dialog-footer">
+      <button class="btn-cancel" bindtap="onClose">取消</button>
+      <button class="btn-save" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

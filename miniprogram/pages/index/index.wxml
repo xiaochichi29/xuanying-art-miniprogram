@@ -1,0 +1,171 @@
+<view class="art-home">
+  <!-- 顶部艺术区域 -->
+  <view class="art-header">
+    <view class="decoration decoration-1"></view>
+    <view class="decoration decoration-2"></view>
+    
+    <!-- 顶部操作栏 -->
+    <view class="notification-bar">
+      <view wx:if="{{showSwitchRole}}" class="switch-role-btn" bindtap="switchRole">
+        <text class="role-icon">👤</text>
+        <text class="role-text">{{userRole === 'parent' ? '家长端' : (userRole === 'teacher' ? '老师端' : '管理端')}}</text>
+      </view>
+      <view wx:else class="flex-1"></view>
+      <view class="notification-btn" bindtap="goToNotification">
+        <text class="icon">🔔</text>
+        <view wx:if="{{unreadCount > 0}}" class="badge">{{unreadCount > 99 ? '99+' : unreadCount}}</view>
+      </view>
+    </view>
+    
+    <!-- 欢迎语 -->
+    <view class="welcome-section">
+      <text class="greeting">{{greetingText || '早安，爸爸妈妈'}}</text>
+      <text class="date">{{currentDate}}</text>
+    </view>
+  </view>
+
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}" class="art-skeleton">
+    <view class="skeleton-avatar"></view>
+    <view class="skeleton-cards"></view>
+    <view class="skeleton-schedule"></view>
+  </view>
+
+  <view wx:else class="art-content">
+    <!-- 宝贝展示卡片 - 艺术风格 -->
+    <view class="baby-section" wx:if="{{studentInfo}}">
+      <view class="baby-card gradient-card">
+        <view class="baby-avatar-wrapper" bindtap="onAvatarTap">
+          <image wx:if="{{studentInfo.avatar}}" class="baby-avatar" src="{{studentInfo.avatar}}" mode="aspectFill"></image>
+          <view wx:else class="baby-avatar baby-avatar-placeholder">
+            <text class="baby-initials">{{studentInfoName}}</text>
+          </view>
+          <view class="avatar-edit-btn">
+            <text>📷</text>
+          </view>
+        </view>
+        
+        <view class="baby-info">
+          <text class="baby-name">{{studentInfo.name}}</text>
+          <view class="baby-tags">
+            <text class="tag subject-tag" wx:if="{{studentInfo.subject}}">🎨 {{studentInfo.subject}}</text>
+            <text class="tag class-tag" wx:if="{{studentInfo.className}}">🏫 {{studentInfo.className}}</text>
+          </view>
+        </view>
+        
+        <view class="baby-stats">
+          <view class="stat-item">
+            <text class="stat-value">{{totalLessons}}</text>
+            <text class="stat-label">总课时</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-value">{{remainingLessons}}</text>
+            <text class="stat-label">剩余</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 课时提醒 -->
+      <view class="alert-card" wx:if="{{lowBalance}}">
+        <text class="alert-icon">💡</text>
+        <text class="alert-text">宝贝课时快用完啦，记得续费哦</text>
+      </view>
+    </view>
+    
+    <!-- 空状态宝贝卡片 -->
+    <view class="baby-section" wx:else>
+      <view class="empty-card">
+        <text class="empty-icon">👶</text>
+        <text class="empty-title">还没有添加宝贝</text>
+        <text class="empty-desc">点击下方按钮添加您的宝贝</text>
+        <button class="add-baby-btn" bindtap="goToAddBaby">
+          <text>➕ 添加宝贝</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 快捷功能区 - 艺术化布局 -->
+    <view class="quick-actions-section">
+      <text class="section-title">✨ 快捷服务</text>
+      <view class="quick-grid">
+        <view class="quick-item" bindtap="goToSchedule">
+          <view class="quick-icon" style="background: linear-gradient(135deg, #FFE5EC 0%, #FFF0F5 100%);">📅</view>
+          <text class="quick-name">课程表</text>
+        </view>
+        <view class="quick-item" bindtap="goToMyStudents">
+          <view class="quick-icon" style="background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);">👶</view>
+          <text class="quick-name">我的宝贝</text>
+        </view>
+        <view class="quick-item" bindtap="goToShowcase">
+          <view class="quick-icon" style="background: linear-gradient(135deg, #E3F2FD 0%, #E1F5FE 100%);">🏛️</view>
+          <text class="quick-name">校区展示</text>
+        </view>
+        <view class="quick-item" bindtap="goToPackageBuy">
+          <view class="quick-icon" style="background: linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 100%);">🛒</view>
+          <text class="quick-name">购课</text>
+        </view>
+        <view class="quick-item" bindtap="goToCoupons">
+          <view class="quick-icon" style="background: linear-gradient(135deg, #F3E5F5 0%, #FCE4EC 100%);">🎫</view>
+          <text class="quick-name">优惠券</text>
+        </view>
+        <view class="quick-item" bindtap="goToRecommend">
+          <view class="quick-icon" style="background: linear-gradient(135deg, #E8EAF6 0%, #EDE7F6 100%);">🎁</view>
+          <text class="quick-name">推荐有礼</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日课程 -->
+    <view class="schedule-section" wx:if="{{todayClasses.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">🎈 今日课程</text>
+        <text class="section-more" bindtap="goToSchedule">查看全部 →</text>
+      </view>
+      
+      <view class="schedule-list">
+        <view class="schedule-item" wx:for="{{todayClasses}}" wx:key="_id">
+          <view class="schedule-time">
+            <text class="time-start">{{item.startTime}}</text>
+            <text class="time-end">{{item.endTime}}</text>
+          </view>
+          <view class="schedule-info">
+            <text class="schedule-class">{{item.className || '未指定班级'}}</text>
+            <view class="schedule-details">
+              <text class="detail-item" wx:if="{{item.teacherName}}">👩‍🏫 {{item.teacherName}}</text>
+              <text class="detail-item" wx:if="{{item.classroom}}">📍 {{item.classroom}}</text>
+            </view>
+          </view>
+          <view class="schedule-status">
+            <text class="status-icon">🎨</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 校区展示 - 突出显示 -->
+    <view class="showcase-section">
+      <text class="section-title">🏛️ 美丽校区</text>
+      <view class="showcase-cards">
+        <view class="showcase-card" bindtap="goToShowcase">
+          <view class="showcase-image">
+            <text class="placeholder-emoji">💃</text>
+          </view>
+          <view class="showcase-info">
+            <text class="showcase-title">舞蹈教室</text>
+            <text class="showcase-desc">专业的舞蹈场地</text>
+          </view>
+        </view>
+        <view class="showcase-card" bindtap="goToShowcase">
+          <view class="showcase-image" style="background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);">
+            <text class="placeholder-emoji">🎨</text>
+          </view>
+          <view class="showcase-info">
+            <text class="showcase-title">美术教室</text>
+            <text class="showcase-desc">创意的艺术空间</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

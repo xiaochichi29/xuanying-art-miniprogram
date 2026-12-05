@@ -1,0 +1,67 @@
+<view class="reviews-page">
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <view wx:else>
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <text class="page-title">我的点评</text>
+      <view class="add-btn" bindtap="goAdd">
+        <text>+ 写点评</text>
+      </view>
+    </view>
+
+    <!-- 点评列表 -->
+    <view class="review-list">
+      <view wx:if="{{reviews.length > 0}}">
+        <view class="review-item" wx:for="{{reviews}}" wx:key="_id">
+          <view class="review-header">
+            <view class="student-info" bindtap="goStudentDetail" data-student-id="{{item.studentId}}">
+              <view class="student-avatar">
+                {{item.studentName[0]}}
+              </view>
+              <view>
+                <text class="text-bold">{{item.studentName}}</text>
+                <text class="text-muted text-small ml-20">{{item.className || ''}}</text>
+              </view>
+            </view>
+            <view class="review-time">
+              <text class="text-muted text-small">{{item.formatDate}}</text>
+            </view>
+          </view>
+
+          <view class="rating-section">
+            <text class="stars">{{item.stars}}</text>
+          </view>
+
+          <view class="review-content">
+            <text>{{item.content}}</text>
+          </view>
+
+          <view class="review-images" wx:if="{{item.images && item.images.length > 0}}">
+            <view class="image-item" wx:for="{{item.images}}" wx:for-item="img" wx:key="*this" bindtap="previewImage" data-url="{{img}}">
+              <image src="{{img}}" mode="aspectFill"></image>
+            </view>
+          </view>
+
+          <view class="review-footer">
+            <view class="edit-btn" bindtap="goEdit" data-review="{{item}}">
+              编辑
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty">
+        <text class="text-muted">暂无点评记录</text>
+        <view class="add-tip" bindtap="goAdd">
+          开始写第一个点评
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

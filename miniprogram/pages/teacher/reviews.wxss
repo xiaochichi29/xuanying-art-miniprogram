@@ -1,0 +1,167 @@
+.reviews-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F8 0%, #FFFAF0 50%, #F8F9FF 100%);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A18CD1 100%);
+  padding: 50rpx 30rpx 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  width: 200rpx;
+  height: 200rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  top: -60rpx;
+  right: -40rpx;
+  border-radius: 50%;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+  position: relative;
+  text-shadow: 0 4rpx 12rpx rgba(161, 140, 209, 0.25);
+}
+
+.add-btn {
+  background: rgba(255, 255, 255, 0.35);
+  color: #fff;
+  padding: 14rpx 28rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  backdrop-filter: blur(10rpx);
+  position: relative;
+}
+
+.review-list {
+  padding: 24rpx 20rpx;
+}
+
+.review-item {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.04);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+}
+
+.student-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #ffffff;
+  font-weight: 600;
+  margin-right: 16rpx;
+}
+
+.rating-section {
+  margin-bottom: 16rpx;
+}
+
+.stars {
+  font-size: 40rpx;
+  color: #f59e0b;
+}
+
+.review-content {
+  margin-bottom: 16rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.review-images {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  flex-wrap: wrap;
+}
+
+.image-item {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.image-item image {
+  width: 100%;
+  height: 100%;
+}
+
+.review-footer {
+  padding-top: 16rpx;
+  border-top: 2rpx solid #f1f5f9;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  padding: 10rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 150rpx 0;
+}
+
+.add-tip {
+  margin-top: 30rpx;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  padding: 16rpx 40rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+}
+
+.skeleton {
+  padding: 30rpx;
+}
+
+.skeleton-card {
+  height: 300rpx;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}

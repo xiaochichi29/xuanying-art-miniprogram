@@ -1,0 +1,61 @@
+<!--pages/admin/teacher-edit.wxml-->
+<view class="teacher-edit-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="form-container">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <label class="label">老师姓名 *</label>
+        <input class="input" placeholder="请输入老师姓名" value="{{name}}" bindinput="onNameInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">联系电话</label>
+        <input class="input" type="number" placeholder="请输入联系电话" value="{{phone}}" bindinput="onPhoneInput" />
+      </view>
+    </view>
+
+    <!-- 教学信息 -->
+    <view class="form-section">
+      <view class="section-title">教学信息</view>
+      
+      <view class="form-item">
+        <label class="label">教授科目</label>
+        <input class="input" placeholder="如：中国舞、美术、书法" value="{{subject}}" bindinput="onSubjectInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">教授班级</label>
+        <input class="input" placeholder="请输入教授班级" value="{{className}}" bindinput="onClassNameInput" />
+      </view>
+    </view>
+
+    <!-- 系统信息 -->
+    <view class="form-section">
+      <view class="section-title">系统信息</view>
+      <view class="form-item">
+        <label class="label">绑定 OpenId</label>
+        <input class="input" placeholder="老师的微信 OpenId（选填）" value="{{openid}}" bindinput="onOpenidInput" />
+      </view>
+      <view class="tip">
+        <text class="text-small text-muted">老师登录后可在「我的」页面查看自己的 OpenId</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-bar">
+    <button 
+      class="btn-primary btn-large" 
+      bindtap="submit" 
+      disabled="{{submitting}}"
+      loading="{{submitting}}">
+      {{isEdit ? '保存修改' : '添加老师'}}
+    </button>
+  </view>
+</view>

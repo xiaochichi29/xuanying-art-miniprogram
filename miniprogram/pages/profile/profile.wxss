@@ -1,0 +1,127 @@
+.profile-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F8 0%, #FFFAF0 50%, #F8F9FF 100%);
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A18CD1 100%);
+  padding: 50rpx 30rpx 70rpx;
+  color: #fff;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  font-size: 0 !important;
+}
+
+.avatar-btn::after {
+  border: none !important;
+}
+
+.avatar-large {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #fff;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.nickname-input {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+  min-width: 200rpx;
+}
+
+.nickname-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tag-white {
+  display: inline-block;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 24rpx;
+}
+
+/* 快捷卡片 */
+.quick-card {
+  margin-top: -40rpx;
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx 20rpx;
+  background: #fff;
+  margin: -30rpx 30rpx 30rpx;
+  border-radius: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(255,154,158,0.12);
+  border: 1rpx solid rgba(255,229,236,0.5);
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 20rpx;
+}
+
+.quick-icon {
+  font-size: 48rpx;
+}
+
+/* 菜单卡片 */
+.menu-card {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(255,154,158,0.1);
+  border: 1rpx solid rgba(255,229,236,0.5);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 30rpx;
+  border-bottom: 1rpx solid #FFF0F5;
+  transition: all 0.3s ease;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background: #FFF5F8;
+}
+
+.menu-icon {
+  font-size: 38rpx;
+  width: 50rpx;
+  text-align: center;
+}
+
+/* 版本信息 */
+.version-info {
+  text-align: center;
+  padding: 40rpx 0;
+}

@@ -1,0 +1,255 @@
+<view class="student-page">
+  <!-- 家长端 -->
+  <view wx:if="{{userRole === 'parent'}}" class="parent-container">
+    <view wx:if="{{loading}}" class="skeleton">
+      <view class="skeleton-header"></view>
+      <view class="skeleton-card"></view>
+      <view class="skeleton-card"></view>
+    </view>
+
+    <view wx:else>
+      <!-- 家长头部 -->
+      <view class="my-header">
+        <view class="header-bg"></view>
+        <!-- 顶部操作栏 -->
+        <view class="notification-bar">
+          <view wx:if="{{showSwitchRole}}" class="switch-role-btn" bindtap="switchRole">
+            <text class="role-icon">👤</text>
+            <text class="role-text">家长端</text>
+          </view>
+        </view>
+        <view class="header-content">
+          <view class="avatar-circle">{{studentInfo ? studentInfo.name[0] : '宝'}}</view>
+          <view class="user-info">
+            <text class="user-name">{{studentInfo ? studentInfo.name : '我的宝贝'}}</text>
+            <text class="user-desc">家长</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="tab-bar">
+        <view class="tab-item {{currentTab === 0 ? 'active' : ''}}"
+              bindtap="switchTab"
+              data-index="0">
+          课时卡
+        </view>
+        <view class="tab-item {{currentTab === 1 ? 'active' : ''}}"
+              bindtap="switchTab"
+              data-index="1">
+          消课记录
+        </view>
+        <view class="tab-item {{currentTab === 2 ? 'active' : ''}}"
+              bindtap="switchTab"
+              data-index="2">
+          课堂记录
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="content-area">
+        <!-- 课时卡内容 -->
+        <view class="tab-content" style="display: {{currentTab === 0 ? 'block' : 'none'}};">
+          <view wx:if="{{courseCards.length > 0}}">
+            <view class="course-card" wx:for="{{courseCards}}" wx:key="_id"
+                  bindtap="viewCardDetail" data-id="{{item._id}}">
+              <view class="card-top">
+                <view class="flex-between">
+                  <text class="card-name text-bold">{{item.cardName}}</text>
+                  <view class="tag {{item.status === 'active' ? 'tag-success' : 'tag-warning'}}">
+                    {{item.status === 'active' ? '有效' : '已过期'}}
+                  </view>
+                </view>
+              </view>
+              <view class="card-middle">
+                <view class="hours-display">
+                  <text class="hours-num">{{item.remainingHours}}</text>
+                  <text class="hours-unit">节 / 共{{item.totalHours}}节</text>
+                </view>
+                <view class="progress-bar">
+                  <view class="progress-fill {{item.remainingHours <= 5 ? 'low' : ''}}"
+                        style="width: {{item.remainingHours / item.totalHours * 100}}%"></view>
+                </view>
+              </view>
+              <view class="card-bottom">
+                <view class="flex-between">
+                  <text class="text-muted text-small">有效期至</text>
+                  <text class="text-small {{item.isExpiringSoon ? 'text-danger' : ''}}">
+                    {{item.expireDate}}
+                    <text wx:if="{{item.isExpiringSoon}}" class="text-danger"> (即将到期)</text>
+                  </text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view wx:else class="empty-state">
+            <text class="empty-icon">💳</text>
+            <text class="empty-text">暂无课时卡</text>
+            <text class="empty-hint">请联系机构老师办理</text>
+          </view>
+        </view>
+
+        <!-- 消课记录内容 -->
+        <view class="tab-content" style="display: {{currentTab === 1 ? 'block' : 'none'}};">
+          <view wx:if="{{checkinRecords.length > 0}}">
+            <view class="record-item" wx:for="{{checkinRecords}}" wx:key="_id">
+              <view class="record-date">
+                <text class="date-day">{{item.day}}</text>
+                <text class="date-month">{{item.month}}月</text>
+              </view>
+              <view class="record-content flex-1 ml-20">
+                <view class="flex-between">
+                  <text class="text-bold">{{item.courseName}}</text>
+                  <text class="text-danger">-{{item.hours}}课时</text>
+                </view>
+                <view class="flex-between mt-10">
+                  <text class="text-muted text-small">{{item.teacherName}} · {{item.classroom}}</text>
+                  <text class="text-muted text-small">{{item.time}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view wx:else class="empty-state">
+            <text class="empty-icon">📝</text>
+            <text class="empty-text">暂无消课记录</text>
+            <text class="empty-hint">上课后会自动生成记录</text>
+          </view>
+        </view>
+
+        <!-- 课堂记录内容 -->
+        <view class="tab-content" style="display: {{currentTab === 2 ? 'block' : 'none'}};">
+          <view class="review-entry" bindtap="goToReviewList">
+            <view class="entry-left">
+              <text class="entry-icon">📋</text>
+              <text class="entry-text">查看课堂点评和记录</text>
+            </view>
+            <text class="entry-arrow">›</text>
+          </view>
+        </view>
+
+        <!-- 快捷菜单 -->
+        <view class="menu-list">
+          <view class="menu-item" bindtap="goToMyStudents">
+            <text class="menu-icon">👧</text>
+            <text class="menu-text">我的宝贝</text>
+            <text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-item" bindtap="goToNotification">
+            <text class="menu-icon">🔔</text>
+            <text class="menu-text">消息通知</text>
+            <text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-item" bindtap="goToSettings">
+            <text class="menu-icon">⚙️</text>
+            <text class="menu-text">设置</text>
+            <text class="menu-arrow">›</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 老师端 -->
+  <view wx:elif="{{userRole === 'teacher'}}" class="teacher-container">
+    <view class="my-header">
+      <view class="header-bg"></view>
+      <view class="header-content">
+        <view class="avatar-circle">师</view>
+        <view class="user-info">
+          <text class="user-name">老师</text>
+          <text class="user-desc">教学</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="quick-actions">
+      <view class="action-card" bindtap="goToCheckin">
+        <text class="action-icon">✅</text>
+        <text class="action-text">点名消课</text>
+      </view>
+      <view class="action-card" bindtap="goToSchedule">
+        <text class="action-icon">📅</text>
+        <text class="action-text">我的课表</text>
+      </view>
+      <view class="action-card" bindtap="goToReview">
+        <text class="action-icon">📝</text>
+        <text class="action-text">课堂点评</text>
+      </view>
+    </view>
+
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToNotification">
+        <text class="menu-icon">🔔</text>
+        <text class="menu-text">消息通知</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToSettings">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理员端 -->
+  <view wx:elif="{{userRole === 'admin'}}" class="admin-container">
+    <view class="my-header">
+      <view class="header-bg"></view>
+      <view class="header-content">
+        <view class="avatar-circle">管</view>
+        <view class="user-info">
+          <text class="user-name">管理员</text>
+          <text class="user-desc">管理</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="quick-actions">
+      <view class="action-card" bindtap="goToStudentManage">
+        <text class="action-icon">👦</text>
+        <text class="action-text">学员管理</text>
+      </view>
+      <view class="action-card" bindtap="goToTeacherManage">
+        <text class="action-icon">👨‍🏫</text>
+        <text class="action-text">老师管理</text>
+      </view>
+      <view class="action-card" bindtap="goToClassManage">
+        <text class="action-icon">🏫</text>
+        <text class="action-text">班级管理</text>
+      </view>
+      <view class="action-card" bindtap="goToScheduleManage">
+        <text class="action-icon">📅</text>
+        <text class="action-text">排课管理</text>
+      </view>
+      <view class="action-card" bindtap="goToFinance">
+        <text class="action-icon">💰</text>
+        <text class="action-text">财务统计</text>
+      </view>
+      <view class="action-card" bindtap="goToCharts">
+        <text class="action-icon">📊</text>
+        <text class="action-text">数据可视化</text>
+      </view>
+    </view>
+
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToShowcaseManage">
+        <text class="menu-icon">🏛️</text>
+        <text class="menu-text">校区展示管理</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToUserManage">
+        <text class="menu-icon">👥</text>
+        <text class="menu-text">用户角色管理</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToNotification">
+        <text class="menu-icon">🔔</text>
+        <text class="menu-text">消息通知</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToSettings">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

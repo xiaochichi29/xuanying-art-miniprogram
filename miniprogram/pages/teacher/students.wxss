@@ -1,0 +1,139 @@
+.students-page {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.search-bar {
+  background: #ffffff;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(15, 23, 42, 0.04);
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  height: 72rpx;
+  background: #f8fafc;
+  border-radius: 40rpx;
+  padding: 0 100rpx 0 30rpx;
+  font-size: 28rpx;
+}
+
+.search-icon {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 36rpx;
+}
+
+.filter-bar {
+  background: #ffffff;
+  padding: 20rpx 30rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(15, 23, 42, 0.04);
+}
+
+.class-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15rpx 20rpx;
+  background: #f8fafc;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #334155;
+}
+
+.arrow {
+  font-size: 20rpx;
+  color: #94a3b8;
+}
+
+.student-list {
+  padding: 20rpx 30rpx;
+}
+
+.student-item {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(15, 23, 42, 0.04);
+}
+
+.student-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #ffffff;
+  font-weight: 600;
+  margin-right: 24rpx;
+}
+
+.bg-pink {
+  background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+}
+
+.bg-blue {
+  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+}
+
+.info-row {
+  margin-top: 8rpx;
+}
+
+.student-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  padding: 12rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+}
+
+.review-btn {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  font-size: 32rpx;
+}
+
+.detail-btn {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.skeleton {
+  padding: 30rpx;
+}
+
+.skeleton-card {
+  height: 200rpx;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}

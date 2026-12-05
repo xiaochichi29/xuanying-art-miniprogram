@@ -1,0 +1,71 @@
+<view class="class-edit-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="form-container">
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+
+      <view class="form-item">
+        <label class="label">班级名称 *</label>
+        <input class="input" placeholder="请输入班级名称" value="{{name}}" bindinput="onNameInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">科目</label>
+        <input class="input" placeholder="如：中国舞、美术、书法" value="{{subject}}" bindinput="onSubjectInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">级别</label>
+        <picker class="picker" mode="selector" range="{{levels}}" bindchange="onLevelChange">
+          <view class="picker-value">{{level || '请选择'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">关联信息</view>
+
+      <view class="form-item">
+        <label class="label">主课老师</label>
+        <picker class="picker" mode="selector" range="{{teachers}}" range-key="name" bindchange="onTeacherChange">
+          <view class="picker-value">{{teacherName || '请选择'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <label class="label">最大学员数</label>
+        <input class="input" type="number" placeholder="选填" value="{{maxStudents}}" bindinput="onMaxStudentsInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">默认教室</label>
+        <input class="input" placeholder="如：1号舞蹈教室" value="{{classroom}}" bindinput="onClassroomInput" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="section-title">状态与备注</view>
+
+      <view class="form-item">
+        <label class="label">状态</label>
+        <picker class="picker" mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="onStatusChange">
+          <view class="picker-value">{{statusOptions[statusIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item form-item-textarea">
+        <label class="label">备注</label>
+        <textarea class="textarea" placeholder="选填" value="{{remark}}" bindinput="onRemarkInput" />
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <button class="btn-primary btn-large" bindtap="submit" disabled="{{submitting}}" loading="{{submitting}}">
+      {{isEdit ? '保存修改' : '添加班级'}}
+    </button>
+  </view>
+</view>

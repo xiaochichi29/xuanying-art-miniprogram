@@ -1,0 +1,58 @@
+<view class="attendance-page">
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <view wx:else>
+    <!-- 标签页 -->
+    <view class="tabs">
+      <view 
+        wx:for="{{tabs}}" 
+        wx:key="*this" 
+        class="tab-item {{currentTab === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="switchTab"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 考勤记录列表 -->
+    <view class="record-list">
+      <view wx:if="{{filteredRecords.length > 0}}">
+        <view class="record-item" wx:for="{{filteredRecords}}" wx:key="_id">
+          <view class="record-date">
+            <text class="text-bold">{{item.date}}</text>
+            <text class="text-muted text-small ml-20">{{item.startTime}} - {{item.endTime}}</text>
+          </view>
+          
+          <view class="record-content">
+            <view class="student-info" bindtap="goStudentDetail" data-student-id="{{item.studentId}}">
+              <view class="student-avatar">
+                {{item.studentName[0]}}
+              </view>
+              <view class="flex-1">
+                <text class="text-bold">{{item.studentName}}</text>
+                <text class="text-muted text-small ml-20">{{item.className}}</text>
+              </view>
+            </view>
+            
+            <view class="status-section">
+              <view class="status-tag {{item.status === 'checked' ? 'tag-success' : (item.status === 'absent' ? 'tag-danger' : 'tag-warning')}}">
+                {{item.status === 'checked' ? '已签到' : (item.status === 'absent' ? '缺勤' : '请假')}}
+              </view>
+              <text class="text-small text-muted" wx:if="{{item.hours > 0}}">-{{item.hours}}课时</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty">
+        <text class="text-muted">暂无考勤记录</text>
+      </view>
+    </view>
+  </view>
+</view>

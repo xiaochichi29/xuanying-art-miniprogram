@@ -1,0 +1,43 @@
+<!--pages/admin/teacher-list.wxml-->
+<view class="teacher-list-page">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:elif="{{teachers.length === 0}}" class="empty-wrap">
+    <text class="empty-icon">👨‍🏫</text>
+    <text class="empty-text">暂无老师数据</text>
+  </view>
+  
+  <!-- 老师列表 -->
+  <view wx:else>
+    <view class="teacher-card" wx:for="{{teachers}}" wx:key="_id">
+      <view class="card-left">
+        <view class="avatar">{{item.name[0]}}</view>
+      </view>
+      <view class="card-center">
+        <view class="name-row">
+          <text class="name">{{item.name}}</text>
+          <text class="badge" wx:if="{{item.subject}}">{{item.subject}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.phone}}">
+          <text class="text-muted">{{item.phone}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.className}}">
+          <text class="text-muted">教授班级：{{item.className}}</text>
+        </view>
+      </view>
+      <view class="card-right">
+        <button class="btn-small btn-primary" bindtap="goEdit" data-id="{{item._id}}">编辑</button>
+        <button class="btn-small btn-danger" bindtap="deleteTeacher" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 浮动添加按钮 -->
+  <view class="add-float" bindtap="goAdd">
+    <text class="add-icon">+</text>
+  </view>
+</view>

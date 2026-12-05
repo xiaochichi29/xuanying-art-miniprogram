@@ -1,0 +1,185 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F8 0%, #FFFAF0 50%, #F8F9FF 100%);
+}
+
+.header {
+  background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A18CD1 100%);
+  padding: 50rpx 30rpx 40rpx;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  width: 200rpx;
+  height: 200rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  top: -60rpx;
+  right: -40rpx;
+  border-radius: 50%;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  position: relative;
+  text-shadow: 0 4rpx 12rpx rgba(161, 140, 209, 0.25);
+}
+
+.tab-bar {
+  display: flex;
+  background: #fff;
+  margin: 20rpx 20rpx 0;
+  border-radius: 30rpx;
+  padding: 8rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.04);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  position: relative;
+  border-radius: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.tab-item text {
+  font-size: 28rpx;
+  color: #999;
+  font-weight: 500;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+}
+
+.tab-item.active text {
+  color: #fff;
+  font-weight: 600;
+}
+
+.loading,
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.btn-go-buy {
+  padding: 20rpx 60rpx;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  color: #fff;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.btn-go-buy::after {
+  border: none;
+}
+
+.list {
+  padding: 24rpx 20rpx;
+}
+
+.coupon-item {
+  background: #fff;
+  border-radius: 30rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.04);
+}
+
+.coupon-left {
+  width: 200rpx;
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.coupon-value {
+  text-align: center;
+}
+
+.symbol {
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.coupon-divider {
+  position: absolute;
+  right: -10rpx;
+  top: 0;
+  bottom: 0;
+  width: 20rpx;
+  background-image: radial-gradient(#f5f5f5 50%, transparent 51%);
+  background-size: 20rpx 20rpx;
+  background-position: 0 -10rpx;
+}
+
+.coupon-right {
+  flex: 1;
+  padding: 25rpx;
+  position: relative;
+}
+
+.coupon-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.coupon-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.coupon-date {
+  font-size: 22rpx;
+  color: #ccc;
+  margin-bottom: 15rpx;
+}
+
+.coupon-status {
+  position: absolute;
+  right: 20rpx;
+  bottom: 20rpx;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  border: 1rpx solid #ff6b6b;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.coupon-item:not([data-status="unused"]) .status-text {
+  color: #999;
+  border-color: #999;
+}

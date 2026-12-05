@@ -1,0 +1,62 @@
+<view class="students-page">
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <view wx:else>
+    <!-- 搜索和筛选 -->
+    <view class="search-bar">
+      <view class="search-input-wrapper">
+        <input class="search-input" type="text" placeholder="搜索学员姓名或电话" value="{{keyword}}" bindconfirm="onSearch" />
+        <text class="search-icon">🔍</text>
+      </view>
+    </view>
+
+    <view class="filter-bar">
+      <picker mode="selector" range="{{classPickerRange}}" value="{{selectedClassIndex}}" bindchange="onClassChange">
+        <view class="class-picker">
+          {{classPickerRange[selectedClassIndex]}}
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 学员列表 -->
+    <view class="student-list">
+      <view wx:if="{{students.length > 0}}">
+        <view class="student-item" wx:for="{{students}}" wx:key="_id">
+          <view class="student-avatar {{item.gender === 'female' ? 'bg-pink' : 'bg-blue'}}">
+            {{item.name[0]}}
+          </view>
+          <view class="student-info flex-1">
+            <text class="text-bold">{{item.name}}</text>
+            <view class="info-row">
+              <text class="text-muted text-small">{{item.className || '未分班'}}</text>
+              <text class="text-muted text-small ml-20">{{item.subject || ''}}</text>
+            </view>
+            <view class="info-row">
+              <text class="text-small {{item.remainingHours <= 5 ? 'text-danger' : 'text-secondary'}}">
+                剩余 {{item.remainingHours || 0}} 课时
+              </text>
+            </view>
+          </view>
+          <view class="student-actions">
+            <view class="action-btn review-btn" bindtap="goReview" data-student="{{item}}">
+              📝
+            </view>
+            <view class="action-btn detail-btn" bindtap="goDetail" data-id="{{item._id}}">
+              详情
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty">
+        <text class="text-muted">暂无学员</text>
+      </view>
+    </view>
+  </view>
+</view>

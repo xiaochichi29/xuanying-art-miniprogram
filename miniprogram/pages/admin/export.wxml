@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'students' ? 'active' : ''}}" 
+          bindtap="switchTab" data-tab="students">
+      学员数据
+    </view>
+    <view class="tab-item {{currentTab === 'attendance' ? 'active' : ''}}" 
+          bindtap="switchTab" data-tab="attendance">
+      考勤数据
+    </view>
+  </view>
+
+  <!-- 日期筛选（仅考勤数据） -->
+  <view class="card" wx:if="{{currentTab === 'attendance'}}">
+    <view class="card-title">日期范围</view>
+    <view class="date-picker-row">
+      <picker mode="date" value="{{startDate}}" bindchange="bindStartDateChange">
+        <view class="date-picker">
+          {{startDate || '请选择开始日期'}}
+        </view>
+      </picker>
+      <text class="date-separator">至</text>
+      <picker mode="date" value="{{endDate}}" bindchange="bindEndDateChange">
+        <view class="date-picker">
+          {{endDate || '请选择结束日期'}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 数据预览 -->
+  <view class="card">
+    <view class="flex-between">
+      <view class="card-title" style="margin-bottom: 0;">数据预览</view>
+      <text class="text-muted text-small">共 {{totalCount}} 条</text>
+    </view>
+    <view class="divider"></view>
+
+    <view wx:if="{{loading}}" class="empty-small">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{previewData.length === 0}}" class="empty-small">
+      <text>暂无数据</text>
+    </view>
+
+    <view wx:else>
+      <view class="preview-list">
+        <view class="preview-item" wx:for="{{previewData}}" wx:key="_id">
+          <view wx:if="{{currentTab === 'students'}}">
+            <text class="text-bold">{{item.name}}</text>
+            <text class="text-muted text-small ml-20">{{item.subject}} · {{item.className}}</text>
+          </view>
+          <view wx:else>
+            <text class="text-bold">{{item.studentName}}</text>
+            <text class="text-muted text-small ml-20">{{item.date}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="fixed-bottom">
+    <button class="btn-primary btn-full" 
+            bindtap="doExport" 
+            disabled="{{exporting || totalCount === 0}}">
+      {{exporting ? '导出中...' : '导出数据 (' + totalCount + '条)'}}
+    </button>
+  </view>
+</view>

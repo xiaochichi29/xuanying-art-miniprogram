@@ -1,0 +1,53 @@
+<!--pages/admin/card-edit.wxml-->
+<view class="card-edit-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="form-container">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <label class="label">课时卡名称 *</label>
+        <input class="input" placeholder="请输入课时卡名称" value="{{cardName}}" bindinput="onCardNameInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">总课时数 *</label>
+        <input class="input" type="number" placeholder="请输入总课时数" value="{{totalHours}}" bindinput="onTotalHoursInput" />
+      </view>
+    </view>
+
+    <!-- 关联信息 -->
+    <view class="form-section">
+      <view class="section-title">关联信息</view>
+      
+      <view class="form-item">
+        <label class="label">选择学员</label>
+        <picker class="picker" mode="selector" range="{{students}}" range-key="name" bindchange="onStudentChange">
+          <view class="picker-value">{{studentName || '请选择学员'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <label class="label">有效期至</label>
+        <picker class="picker" mode="date" value="{{expireDate}}" bindchange="onExpireDateChange">
+          <view class="picker-value">{{expireDate || '请选择有效期'}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-bar">
+    <button 
+      class="btn-primary btn-large" 
+      bindtap="submit" 
+      disabled="{{submitting}}"
+      loading="{{submitting}}">
+      {{isEdit ? '保存修改' : '添加课时卡'}}
+    </button>
+  </view>
+</view>

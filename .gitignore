@@ -1,0 +1,8 @@
+node_modules/
+miniprogram_npm/
+.trae/
+.vscode/
+project.private.config.json
+*.local.*
+.DS_Store
+Thumbs.db

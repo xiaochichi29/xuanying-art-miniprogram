@@ -1,0 +1,315 @@
+/* 课表页面 - 艺术风格 */
+.schedule-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F8 0%, #FFFAF0 50%, #F8F9FF 100%);
+}
+
+/* 顶部区域 */
+.week-header {
+  background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A18CD1 100%);
+  padding: 40rpx 30rpx 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰元素 */
+.week-header::before {
+  content: '';
+  position: absolute;
+  width: 200rpx;
+  height: 200rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  top: -80rpx;
+  right: -60rpx;
+  border-radius: 50%;
+}
+
+.week-header::after {
+  content: '';
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  background: radial-gradient(circle, rgba(255,229,236,0.3) 0%, transparent 70%);
+  bottom: -40rpx;
+  left: -30rpx;
+  border-radius: 50%;
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-btn {
+  font-size: 48rpx;
+  color: white;
+  padding: 10rpx 20rpx;
+  font-weight: 300;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.week-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.week-title {
+  font-size: 32rpx;
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.today-btn {
+  font-size: 22rpx;
+  color: #FF9A9E;
+  padding: 8rpx 20rpx;
+  background: rgba(255,255,255,0.9);
+  border-radius: 40rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08);
+}
+
+/* 日期选择 */
+.week-days {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.day-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 14rpx;
+  border-radius: 30rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  min-width: 80rpx;
+}
+
+.day-item.selected {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.1);
+}
+
+.day-item .week-day {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 8rpx;
+  font-weight: 500;
+}
+
+.day-item.selected .week-day {
+  color: white;
+  font-weight: 700;
+}
+
+.day-item .day-num {
+  font-size: 30rpx;
+  color: white;
+  font-weight: 700;
+}
+
+.day-item.today .day-num {
+  color: #FFE5EC;
+}
+
+/* 日期圆点 */
+.today-dot, .class-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-top: 10rpx;
+}
+
+.today-dot {
+  background: #FFE5EC;
+}
+
+.class-dot {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+}
+
+.day-item.selected .today-dot,
+.day-item.selected .class-dot {
+  background: white;
+}
+
+/* 课程卡片容器 */
+.container {
+  padding: 30rpx;
+  padding-bottom: 100rpx;
+}
+
+/* 课程卡片 */
+.schedule-card {
+  display: flex;
+  background: white;
+  border-radius: 36rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(255,154,158,0.12);
+  border: 1rpx solid rgba(255,229,236,0.5);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.schedule-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 6rpx 20rpx rgba(255,154,158,0.15);
+}
+
+/* 卡片装饰 */
+.schedule-card::before {
+  content: '';
+  position: absolute;
+  width: 8rpx;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, #FF9A9E 0%, #A18CD1 100%);
+  border-radius: 8rpx 0 0 8rpx;
+}
+
+.schedule-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120rpx;
+  padding-right: 32rpx;
+  border-right: 2rpx solid #FFF0F5;
+}
+
+.time-start {
+  font-size: 32rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.time-line {
+  flex: 1;
+  width: 4rpx;
+  background: linear-gradient(180deg, #FFE5EC 0%, #E8F4FD 100%);
+  margin: 16rpx 0;
+  min-height: 30rpx;
+  border-radius: 2rpx;
+}
+
+.time-end {
+  font-size: 24rpx;
+  color: #B2BEC3;
+  font-weight: 500;
+}
+
+.schedule-content {
+  flex: 1;
+  padding-left: 32rpx;
+}
+
+.course-name {
+  font-size: 34rpx;
+  color: #2D3436;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+  line-height: 1.3;
+}
+
+.schedule-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.schedule-info text {
+  font-size: 24rpx;
+  color: #636E72;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+/* 老师端特有按钮 */
+.btn-primary.btn-sm {
+  margin-top: 16rpx;
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  color: white;
+  border: none;
+  border-radius: 40rpx;
+  padding: 16rpx 40rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(255,154,158,0.25);
+}
+
+/* 签到状态标签 */
+.tag-success {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+  color: #059669;
+  margin-top: 12rpx;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty text:nth-child(2) {
+  font-size: 28rpx;
+  color: #636E72;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.empty text:nth-child(3) {
+  font-size: 24rpx;
+  color: #B2BEC3;
+}
+
+/* 骨架屏 */
+.skeleton {
+  padding: 30rpx;
+}
+
+.skeleton-header,
+.skeleton-card {
+  height: 200rpx;
+  background: linear-gradient(90deg, #FFF0F5 25%, #FFE5EC 50%, #FFF0F5 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 36rpx;
+  margin-bottom: 24rpx;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

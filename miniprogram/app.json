@@ -1,0 +1,75 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/schedule/schedule",
+    "pages/student/student",
+    "pages/checkin/checkin",
+    "pages/teacher/teacher",
+    "pages/teacher/students",
+    "pages/teacher/attendance",
+    "pages/teacher/reviews",
+    "pages/admin/admin",
+    "pages/profile/profile",
+    "pages/showcase/showcase",
+    "pages/package-buy/package-buy",
+    "pages/my-coupons/my-coupons",
+    "pages/recommend/recommend",
+    "pages/my-students/my-students",
+    "pages/card-detail/card-detail",
+    "pages/my-orders/my-orders",
+    "pages/admin/showcase-manage",
+    "pages/admin/package-manage",
+    "pages/admin/coupon-manage",
+    "pages/admin/user-manage",
+    "pages/admin/student-list",
+    "pages/admin/student-edit",
+    "pages/admin/student-detail",
+    "pages/admin/teacher-list",
+    "pages/admin/teacher-edit",
+    "pages/admin/card-list",
+    "pages/admin/card-edit",
+    "pages/admin/schedule-list",
+    "pages/admin/schedule-edit",
+    "pages/admin/class-list",
+    "pages/admin/class-edit",
+    "pages/admin/finance",
+    "pages/review-edit",
+    "pages/review-list",
+    "pages/notification/notification",
+    "pages/admin/export",
+    "pages/admin/charts",
+    "pages/admin/org-info",
+    "pages/admin/system-config",
+    "pages/admin/operation-logs"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF9A9E",
+    "navigationBarTitleText": "艺培教务系统",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF9A9E",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/schedule/schedule",
+        "text": "课表"
+      },
+      {
+        "pagePath": "pages/student/student",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

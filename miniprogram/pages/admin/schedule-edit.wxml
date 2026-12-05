@@ -1,0 +1,133 @@
+<!--pages/admin/schedule-edit.wxml-->
+<view class="schedule-edit-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="form-container">
+    <!-- 模式切换（仅新增时） -->
+    <view wx:if="{{!isEdit}}" class="mode-switch">
+      <view 
+        class="mode-btn {{!batchMode ? 'active' : ''}}" 
+        bindtap="toggleBatchMode">
+        单个排课
+      </view>
+      <view 
+        class="mode-btn {{batchMode ? 'active' : ''}}" 
+        bindtap="toggleBatchMode">
+        批量排课
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <!-- 单个排课日期 -->
+      <view wx:if="{{!batchMode}}" class="form-item">
+        <label class="label">上课日期 *</label>
+        <picker class="picker" mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="picker-value">{{date || '请选择日期'}}</view>
+        </picker>
+      </view>
+      
+      <!-- 批量排课日期 -->
+      <view wx:else class="batch-date-section">
+        <view class="form-item">
+          <label class="label">开始日期 *</label>
+          <picker class="picker" mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+            <view class="picker-value">{{startDate || '请选择开始日期'}}</view>
+          </picker>
+        </view>
+        
+        <view class="form-item">
+          <label class="label">结束日期 *</label>
+          <picker class="picker" mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="picker-value">{{endDate || '请选择结束日期'}}</view>
+          </picker>
+        </view>
+        
+        <view class="form-item">
+          <label class="label">选择星期 *</label>
+          <view class="week-btns">
+            <view 
+              wx:for="{{weekDayOptions}}" 
+              wx:key="day"
+              class="week-btn {{item.selected ? 'active' : ''}}"
+              data-day="{{item.day}}"
+              catchtap="onWeekDayToggle">
+              {{item.name}}
+            </view>
+          </view>
+        </view>
+        
+        <view class="quick-select">
+          <text class="quick-label">快速选择：</text>
+          <text class="quick-btn" bindtap="selectWeekends">周末</text>
+          <text class="quick-btn" bindtap="selectWorkdays">工作日</text>
+        </view>
+        
+        <!-- 生成的日期预览 -->
+        <view wx:if="{{generatedDates.length > 0}}" class="generated-dates">
+          <view class="preview-title">
+            共 {{generatedDates.length}} 个日期
+          </view>
+          <scroll-view class="date-list" scroll-x="true">
+            <view class="date-item" wx:for="{{generatedDates}}" wx:key="*this">
+              {{item}}
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <label class="label">开始时间</label>
+        <picker class="picker" mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+          <view class="picker-value">{{startTime}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <label class="label">结束时间</label>
+        <picker class="picker" mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+          <view class="picker-value">{{endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 关联信息 -->
+    <view class="form-section">
+      <view class="section-title">关联信息</view>
+      
+      <view class="form-item">
+        <label class="label">选择班级 *</label>
+        <picker class="picker" mode="selector" range="{{classes}}" range-key="name" bindchange="onClassChange">
+          <view class="picker-value">{{className || '请选择班级'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <label class="label">选择老师</label>
+        <picker class="picker" mode="selector" range="{{teachers}}" range-key="name" bindchange="onTeacherChange">
+          <view class="picker-value">{{teacherName || '请选择老师'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <label class="label">教室</label>
+        <input class="input" placeholder="请输入教室名称" value="{{classroom}}" bindinput="onClassroomInput" />
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-bar">
+    <button 
+      class="btn-primary btn-large" 
+      bindtap="submit" 
+      disabled="{{submitting}}"
+      loading="{{submitting}}">
+      {{isEdit ? '保存修改' : (batchMode ? '批量排课' : '添加排课')}}
+    </button>
+  </view>
+</view>

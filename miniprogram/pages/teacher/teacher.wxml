@@ -1,0 +1,116 @@
+<view class="teacher-page">
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="skeleton-header"></view>
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <view wx:else>
+    <!-- 头部信息 -->
+    <view class="teacher-header">
+      <!-- 顶部操作栏 -->
+      <view class="notification-bar">
+        <view wx:if="{{showSwitchRole}}" class="switch-role-btn" bindtap="switchRole">
+          <text class="role-icon">👤</text>
+          <text class="role-text">老师端</text>
+        </view>
+      </view>
+      
+      <view class="header-content">
+        <view class="header-center">
+          <view class="avatar avatar-large">{{teacherInfo.name ? teacherInfo.name[0] : '师'}}</view>
+          <view class="ml-20 flex-column">
+            <text class="text-large text-bold" style="color: #fff;">{{teacherInfo.name || '老师工作台'}}</text>
+            <text class="text-small mt-10" style="color: rgba(255,255,255,0.8);">{{teacherInfo.subject || '舞蹈 / 美术 / 书法'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="container">
+      <!-- 本周统计 -->
+      <view class="card">
+        <view class="card-title">本周统计</view>
+        <view class="stats-grid">
+          <view class="stats-item">
+            <text class="stats-num text-primary">{{weekStats.totalClasses || 0}}</text>
+            <text class="text-small text-muted mt-10">课时数</text>
+          </view>
+          <view class="stats-item">
+            <text class="stats-num text-success">{{weekStats.totalStudents || 0}}</text>
+            <text class="text-small text-muted mt-10">学员数</text>
+          </view>
+          <view class="stats-item">
+            <text class="stats-num text-warning">{{weekStats.attendanceRate || 0}}%</text>
+            <text class="text-small text-muted mt-10">出勤率</text>
+          </view>
+          <view class="stats-item">
+            <text class="stats-num text-danger">{{weekStats.absentCount || 0}}</text>
+            <text class="text-small text-muted mt-10">缺勤人次</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 今日课程 -->
+      <view class="card">
+        <view class="flex-between">
+          <text class="card-title" style="margin-bottom:0;">今日课程</text>
+          <text class="text-primary text-small" bindtap="goSchedule">查看课表 →</text>
+        </view>
+        <view class="divider"></view>
+
+        <view wx:if="{{todayClasses.length > 0}}">
+          <view class="class-item" wx:for="{{todayClasses}}" wx:key="_id">
+            <view class="class-time">
+              <text class="text-bold">{{item.startTime}}</text>
+              <text class="text-muted text-small">{{item.endTime}}</text>
+            </view>
+            <view class="class-info flex-1 ml-20">
+              <text class="text-bold">{{item.className || '未指定班级'}}</text>
+              <view class="flex mt-10">
+                <text class="text-muted text-small">👥 {{item.studentCount}}人</text>
+                <text class="text-muted text-small ml-20">📍 {{item.classroom}}</text>
+              </view>
+            </view>
+            <view class="ml-20" wx:if="{{item.checkinStatus === 'completed'}}">
+              <view class="tag tag-success">已点名</view>
+            </view>
+            <view class="ml-20" wx:else>
+              <button class="btn-primary btn-sm" bindtap="goCheckin" data-id="{{item._id}}">
+                点名
+              </button>
+            </view>
+          </view>
+        </view>
+
+        <view wx:else class="empty-small">
+          <text class="text-muted">今天没有课程安排 🎉</text>
+        </view>
+      </view>
+
+      <!-- 快捷功能 -->
+      <view class="card">
+        <view class="card-title">快捷功能</view>
+        <view class="quick-grid">
+          <view class="quick-item" bindtap="goSchedule">
+            <view class="quick-icon">📅</view>
+            <text class="text-small mt-10">我的课表</text>
+          </view>
+          <view class="quick-item" bindtap="goStudents">
+            <view class="quick-icon">👥</view>
+            <text class="text-small mt-10">我的学员</text>
+          </view>
+          <view class="quick-item" bindtap="goAttendance">
+            <view class="quick-icon">✅</view>
+            <text class="text-small mt-10">考勤记录</text>
+          </view>
+          <view class="quick-item" bindtap="goReview">
+            <view class="quick-icon">📝</view>
+            <text class="text-small mt-10">课堂点评</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

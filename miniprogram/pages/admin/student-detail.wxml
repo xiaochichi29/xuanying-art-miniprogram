@@ -1,0 +1,117 @@
+<!--pages/admin/student-detail.wxml-->
+<view class="student-detail-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="detail-container">
+    <!-- 学员信息头部 -->
+    <view class="header-section">
+      <view class="avatar-large">{{student.name ? student.name[0] : '学'}}</view>
+      <view class="student-info">
+        <view class="name-row">
+          <text class="name">{{student.name || '未设置'}}</text>
+          <view class="status-tag status-normal">正常</view>
+        </view>
+        <view class="basic-info">
+          <text class="gender-icon">{{student.gender === '女' ? '👧' : '👦'}}</text>
+          <text class="text-small">{{student.gender}} · {{age}}岁</text>
+        </view>
+        <view class="contact-info">
+          <text class="text-small text-muted">{{student.phone || '未设置电话'}}</text>
+          <text class="text-small text-muted" wx:if="{{student.parentName}}"> · {{student.parentName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 财务信息卡片 -->
+    <view class="finance-section">
+      <view class="section-title">财务信息</view>
+      <view class="finance-grid">
+        <view class="finance-card">
+          <text class="finance-num">{{remainingHours}}</text>
+          <text class="finance-label">总剩余课时</text>
+        </view>
+        <view class="finance-card">
+          <text class="finance-num">{{totalHours}}</text>
+          <text class="finance-label">总课时</text>
+        </view>
+        <view class="finance-card">
+          <text class="finance-num">¥{{totalAmount}}</text>
+          <text class="finance-label">总金额</text>
+        </view>
+        <view class="finance-card">
+          <text class="finance-num">{{leaveCount}}</text>
+          <text class="finance-label">假次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课程信息 -->
+    <view class="course-section" wx:if="{{courseCards.length > 0}}">
+      <view class="section-title">课程信息</view>
+      <view class="course-card" wx:for="{{courseCards}}" wx:key="_id">
+        <view class="course-header">
+          <text class="course-name">{{item.name}}</text>
+          <view class="course-status {{item.status === 'active' ? 'status-active' : 'status-expired'}}">
+            {{item.status === 'active' ? '有效' : '已过期'}}
+          </view>
+        </view>
+        <view class="course-progress">
+          <view class="progress-info">
+            <text class="progress-num">{{item.remainingHours}}</text>
+            <text class="progress-label">剩余 / {{item.totalHours}}节</text>
+          </view>
+          <view class="progress-bar-wrap">
+            <view class="progress-bar" style="width: {{item.remainingHours / item.totalHours * 100}}%"></view>
+          </view>
+        </view>
+        <view class="course-footer">
+          <text class="text-small text-muted">有效期至: {{item.expiryDate || '长期有效'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 班级信息 -->
+    <view class="class-section" wx:if="{{classSchedules.length > 0}}">
+      <view class="section-title">班级信息</view>
+      <view class="class-card">
+        <view class="class-header">
+          <text class="class-name">{{className}}</text>
+        </view>
+        <view class="schedule-list">
+          <view class="schedule-item" wx:for="{{classSchedules}}" wx:key="_id">
+            <view class="schedule-day">{{item.weekDay}}</view>
+            <view class="schedule-time">{{item.startTime}} - {{item.endTime}}</view>
+            <view class="schedule-room">{{item.classroom || '教室'}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息（更多） -->
+    <view class="info-section">
+      <view class="section-title">基本信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">科目</text>
+          <text class="info-value">{{student.subject || '未设置'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">出生日期</text>
+          <text class="info-value">{{student.birthday || '未设置'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">家长</text>
+          <text class="info-value">{{student.parentName || '未设置'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="bottom-actions">
+      <button class="btn-secondary" bindtap="goEdit">编辑学员</button>
+      <button class="btn-primary" bindtap="goBack">返回列表</button>
+    </view>
+  </view>
+</view>

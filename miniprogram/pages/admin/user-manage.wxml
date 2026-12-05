@@ -1,0 +1,95 @@
+<view class="user-manage-page">
+  <!-- 头部 -->
+  <view class="page-header">
+    <text class="page-title">用户角色管理</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-icon">🌸</text>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{users.length === 0}}" class="empty-state">
+    <text class="empty-icon">👥</text>
+    <text class="empty-text">暂无用户</text>
+    <text class="empty-desc">用户登录后会自动出现在这里</text>
+  </view>
+
+  <!-- 用户列表 -->
+  <view wx:else class="user-list">
+    <view class="user-card" wx:for="{{users}}" wx:key="_id">
+      <view class="card-left">
+        <view class="user-avatar">{{item.nickName ? item.nickName[0] : item.name ? item.name[0] : '?'}}</view>
+        <view class="user-info">
+          <text class="user-name">{{item.nickName || item.name || '未设置姓名'}}</text>
+          <text class="user-openid">{{item.openid}}</text>
+        </view>
+      </view>
+      <view class="card-right">
+        <text class="role-badge role-{{item.role}}">{{getRoleText(item.role)}}</text>
+        <button class="btn-edit" bindtap="onEditTap" data-user="{{item}}">编辑</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view wx:if="{{showEditDialog}}" class="dialog-overlay" bindtap="onCloseDialog">
+    <view class="dialog-box" catchtap="stopPropagation">
+      <view class="dialog-header">
+        <text class="dialog-title">编辑用户</text>
+        <text class="dialog-close" bindtap="onCloseDialog">✕</text>
+      </view>
+      
+      <scroll-view class="dialog-body" scroll-y>
+        <view class="form-item">
+          <text class="form-label">用户姓名</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入用户姓名" 
+            value="{{editForm.name}}"
+            bindinput="onNameInput"
+          />
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">选择角色</text>
+          <view class="role-options">
+            <view 
+              class="role-option {{editForm.role === 'parent' ? 'selected' : ''}}"
+              bindtap="onSelectRole"
+              data-role="parent">
+              <text class="role-emoji">👨‍👩‍👧</text>
+              <text class="role-name">家长</text>
+              <view wx:if="{{editForm.role === 'parent'}}" class="role-check">✓</view>
+            </view>
+            
+            <view 
+              class="role-option {{editForm.role === 'teacher' ? 'selected' : ''}}"
+              bindtap="onSelectRole"
+              data-role="teacher">
+              <text class="role-emoji">👨‍🏫</text>
+              <text class="role-name">老师</text>
+              <view wx:if="{{editForm.role === 'teacher'}}" class="role-check">✓</view>
+            </view>
+            
+            <view 
+              class="role-option {{editForm.role === 'admin' ? 'selected' : ''}}"
+              bindtap="onSelectRole"
+              data-role="admin">
+              <text class="role-emoji">👑</text>
+              <text class="role-name">管理员</text>
+              <view wx:if="{{editForm.role === 'admin'}}" class="role-check">✓</view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="dialog-footer">
+        <button class="dialog-btn btn-cancel" bindtap="onCloseDialog">取消</button>
+        <button class="dialog-btn btn-save" bindtap="onSave">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

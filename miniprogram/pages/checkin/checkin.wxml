@@ -1,0 +1,101 @@
+<view class="checkin-page">
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="skeleton-header"></view>
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <view wx:else>
+    <!-- 顶部课程信息 -->
+    <view class="class-header">
+      <view class="header-top">
+        <text class="course-name">{{courseInfo.className || '未指定班级'}}</text>
+      </view>
+      <view class="header-info">
+        <text>👨‍🏫 {{courseInfo.teacherName}}</text>
+        <text>📍 {{courseInfo.classroom}}</text>
+      </view>
+      <view class="header-time">
+        <text>{{courseInfo.date}} {{courseInfo.startTime}}-{{courseInfo.endTime}}</text>
+      </view>
+    </view>
+
+    <!-- 签到状态统计 -->
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="stat-num">{{studentList.length}}</text>
+        <text class="stat-label">总人数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num present">{{presentCount}}</text>
+        <text class="stat-label">已到</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num absent">{{absentCount}}</text>
+        <text class="stat-label">缺勤</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num leave">{{leaveCount}}</text>
+        <text class="stat-label">请假</text>
+      </view>
+    </view>
+
+    <!-- 批量操作 -->
+    <view class="batch-actions" wx:if="{{!checkinCompleted}}">
+      <view class="batch-buttons">
+        <button class="btn-small btn-success" bindtap="selectAllPresent">全部出席</button>
+        <button class="btn-small btn-default" bindtap="selectAllAbsent">全部缺勤</button>
+      </view>
+    </view>
+
+    <!-- 学员名单 -->
+    <view class="student-list">
+      <view class="list-header">
+        <text class="text-bold">学员名单</text>
+        <text class="text-muted text-small">点击头像切换状态</text>
+      </view>
+
+      <view wx:if="{{studentList.length > 0}}">
+        <view class="student-item" wx:for="{{studentList}}" wx:key="_id">
+          <view class="student-avatar {{item.status === 'present' ? 'bg-green' : (item.status === 'absent' ? 'bg-red' : 'bg-gray')}}"
+                bindtap="toggleStatus" data-index="{{index}}">
+            {{item.name[0]}}
+          </view>
+          <view class="student-info flex-1">
+            <text class="text-bold">{{item.name}}</text>
+            <view class="card-info">
+              <text class="text-muted text-small">{{item.cardName || '通用课时卡'}}</text>
+              <text class="text-small {{item.remainingHours <= 5 ? 'text-danger' : 'text-secondary'}}" wx:if="{{item.remainingHours !== undefined}}">
+                剩余 {{item.remainingHours}} 课时
+              </text>
+            </view>
+          </view>
+          <view class="status-tag {{item.status === 'present' ? 'tag-success' : (item.status === 'absent' ? 'tag-danger' : 'tag-default')}}"
+                bindtap="toggleStatus" data-index="{{index}}">
+            {{item.status === 'present' ? '已到' : (item.status === 'absent' ? '缺勤' : '请假')}}
+          </view>
+          <view class="review-btn" bindtap="goToReview" data-student="{{item}}">
+            📝
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty-small">
+        <text class="text-muted">暂无学员数据</text>
+      </view>
+    </view>
+
+    <!-- 底部操作区域 -->
+    <view class="bottom-bar">
+      <button wx:if="{{!checkinCompleted}}" class="btn-primary btn-large" bindtap="confirmCheckin" disabled="{{!hasChanged}}">
+        {{hasChanged ? '确认签到并消课' : '请先标记学员状态'}}
+      </button>
+      
+      <view wx:else class="completed-actions">
+        <button class="btn-secondary btn-large" bindtap="goBack">返回</button>
+        <button class="btn-primary btn-large" bindtap="goToReviews">去写点评</button>
+      </view>
+    </view>
+  </view>
+</view>

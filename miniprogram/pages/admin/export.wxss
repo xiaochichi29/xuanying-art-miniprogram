@@ -1,0 +1,67 @@
+/* pages/admin/export.wxss */
+
+.tab-bar {
+  display: flex;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #4A90E2;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: #4A90E2;
+  border-radius: 2rpx;
+}
+
+.date-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.date-picker {
+  flex: 1;
+  padding: 20rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.date-separator {
+  padding: 0 20rpx;
+  color: #999;
+}
+
+.preview-list {
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.preview-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.preview-item:last-child {
+  border-bottom: none;
+}
