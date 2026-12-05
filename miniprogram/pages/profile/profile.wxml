@@ -1,0 +1,97 @@
+<view class="profile-page">
+  <!-- 用户信息头部 -->
+  <view class="profile-header">
+    <view class="user-info">
+      <!-- 头像选择按钮 -->
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <view class="avatar avatar-large" wx:if="{{!userInfo || !userInfo.avatarUrl}}">
+          {{roleText[0]}}
+        </view>
+        <image wx:else class="avatar avatar-large" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      </button>
+
+      <view class="ml-20 flex-column">
+        <!-- 昵称输入框 -->
+        <input 
+          class="nickname-input" 
+          type="nickname" 
+          placeholder="点击设置昵称" 
+          value="{{userInfo ? userInfo.nickName : ''}}"
+          bindblur="onNicknameBlur"
+        />
+        <view class="mt-10">
+          <view class="tag tag-white">{{roleText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="container">
+    <!-- 快捷入口 -->
+    <view class="card quick-card" wx:if="{{userRole === 'teacher' || userRole === 'admin'}}">
+      <view class="quick-item" bindtap="goTeacher">
+        <view class="quick-icon">👨‍🏫</view>
+        <text class="text-small mt-10">老师工作台</text>
+      </view>
+      <view class="quick-item" wx:if="{{userRole === 'admin'}}" bindtap="goAdmin">
+        <view class="quick-icon">⚙️</view>
+        <text class="text-small mt-10">管理后台</text>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="card menu-card">
+      <view class="menu-item" wx:for="{{menuList}}" wx:key="name"
+            bindtap="onMenuClick"
+            data-name="{{item.name}}"
+            data-action="{{item.action}}">
+        <view class="flex">
+          <text class="menu-icon">{{item.icon}}</text>
+          <text class="ml-20">{{item.name}}</text>
+        </view>
+        <text class="text-muted">›</text>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="card menu-card">
+      <view class="menu-item" bindtap="goAbout">
+        <view class="flex">
+          <text class="menu-icon">ℹ️</text>
+          <text class="ml-20">关于我们</text>
+        </view>
+        <text class="text-muted">›</text>
+      </view>
+    </view>
+
+    <!-- 开发调试（仅管理员可见） -->
+    <view class="card menu-card" wx:if="{{userRole === 'admin'}}">
+      <view class="menu-item" bindtap="initTestData">
+        <view class="flex">
+          <text class="menu-icon">🔄</text>
+          <text class="ml-20">初始化测试数据</text>
+        </view>
+        <text class="text-muted">›</text>
+      </view>
+      <view class="menu-item" bindtap="checkDataStatus">
+        <view class="flex">
+          <text class="menu-icon">🔍</text>
+          <text class="ml-20">检查数据状态</text>
+        </view>
+        <text class="text-muted">›</text>
+      </view>
+      <view class="menu-item" bindtap="clearCache">
+        <view class="flex">
+          <text class="menu-icon">🗑️</text>
+          <text class="ml-20">清理缓存</text>
+        </view>
+        <text class="text-muted">›</text>
+      </view>
+    </view>
+
+    <!-- 版本信息 -->
+    <view class="version-info">
+      <text class="text-muted text-small">艺培教务系统 v1.0.0</text>
+    </view>
+  </view>
+</view>

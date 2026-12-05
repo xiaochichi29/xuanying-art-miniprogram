@@ -1,0 +1,67 @@
+<view class="org-info-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="container">
+    <view class="section">
+      <view class="section-title">机构Logo</view>
+      <view class="logo-section">
+        <view class="logo-upload" bindtap="onUploadLogo">
+          <image wx:if="{{orgInfo.logo}}" class="logo-image" src="{{orgInfo.logo}}" mode="aspectFit"></image>
+          <view wx:else class="logo-placeholder">
+            <text class="logo-icon">🏫</text>
+            <text class="logo-text">点击上传Logo</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      <view class="form-item">
+        <text class="label">机构名称 *</text>
+        <input class="input" placeholder="请输入机构名称" value="{{orgInfo.name}}" data-field="name" bindinput="onInput"></input>
+      </view>
+      <view class="form-item">
+        <text class="label">联系电话</text>
+        <input class="input" type="number" placeholder="请输入联系电话" value="{{orgInfo.phone}}" data-field="phone" bindinput="onInput"></input>
+      </view>
+      <view class="form-item">
+        <text class="label">电子邮箱</text>
+        <input class="input" type="email" placeholder="请输入电子邮箱" value="{{orgInfo.email}}" data-field="email" bindinput="onInput"></input>
+      </view>
+      <view class="form-item">
+        <text class="label">微信公众号</text>
+        <input class="input" placeholder="请输入微信号" value="{{orgInfo.wechat}}" data-field="wechat" bindinput="onInput"></input>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">营业时间</view>
+      <view class="form-item">
+        <text class="label">营业时间</text>
+        <input class="input" placeholder="例如：09:00-21:00" value="{{orgInfo.businessHours}}" data-field="businessHours" bindinput="onInput"></input>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">地址信息</view>
+      <view class="form-item">
+        <text class="label">详细地址</text>
+        <textarea class="textarea" placeholder="请输入机构详细地址" value="{{orgInfo.address}}" data-field="address" bindinput="onInput"></textarea>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">机构简介</view>
+      <view class="form-item">
+        <textarea class="textarea" placeholder="请输入机构简介..." value="{{orgInfo.description}}" data-field="description" bindinput="onInput"></textarea>
+      </view>
+    </view>
+
+    <view class="save-btn-section">
+      <button class="save-btn" bindtap="onSave">保存设置</button>
+    </view>
+  </view>
+</view>

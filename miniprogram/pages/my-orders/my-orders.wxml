@@ -1,0 +1,45 @@
+<view class="orders-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="container">
+    <view wx:if="{{orders.length > 0}}">
+      <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+        <view class="order-header">
+          <text class="package-name">{{item.packageName}}</text>
+          <text class="order-status {{item.status}}">{{item.statusText}}</text>
+        </view>
+
+        <view class="order-body">
+          <view class="info-row">
+            <text class="label">学员</text>
+            <text class="value">{{item.studentName}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">课时</text>
+            <text class="value">{{item.hours}} 课时</text>
+          </view>
+          <view class="info-row" wx:if="{{item.couponName}}">
+            <text class="label">优惠券</text>
+            <text class="value">{{item.couponName}}</text>
+          </view>
+          <view class="price-row">
+            <text class="label">实付金额</text>
+            <text class="price">¥{{item.finalPrice || item.price}}</text>
+          </view>
+        </view>
+
+        <view class="order-footer">
+          <text class="order-time">{{item.formatDate}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text">暂无订单</text>
+      <text class="empty-hint">快去购课吧~</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,306 @@
+/* 用户角色管理页面 - 艺术风格 */
+.user-manage-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F8 0%, #FFFAF0 50%, #F8F9FF 100%);
+  padding-bottom: 40rpx;
+}
+
+/* 头部 */
+.page-header {
+  background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A18CD1 100%);
+  padding: 60rpx 30rpx 30rpx;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 40rpx;
+}
+
+.loading-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #B2BEC3;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #2D3436;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #B2BEC3;
+}
+
+/* 用户列表 */
+.user-list {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.user-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(255,154,158,0.1);
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2D3436;
+}
+
+.user-openid {
+  font-size: 22rpx;
+  color: #B2BEC3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.role-badge {
+  padding: 8rpx 20rpx;
+  border-radius: 40rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+
+.role-parent {
+  background: linear-gradient(135deg, #E8F7FD 0%, #D1E8FF 100%);
+  color: #4A90E2;
+}
+
+.role-teacher {
+  background: linear-gradient(135deg, #FFF4E6 0%, #FFE4CC 100%);
+  color: #F39C12;
+}
+
+.role-admin {
+  background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+  color: #9B59B6;
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  color: white;
+  border: none;
+  border-radius: 30rpx;
+  padding: 12rpx 28rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* 编辑弹窗 */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 999;
+}
+
+.dialog-box {
+  width: 100%;
+  background: white;
+  border-radius: 40rpx 40rpx 0 0;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  padding: 30rpx;
+  border-bottom: 2rpx solid #F0F0F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2D3436;
+}
+
+.dialog-close {
+  font-size: 40rpx;
+  color: #B2BEC3;
+  padding: 10rpx;
+}
+
+.dialog-body {
+  padding: 40rpx 30rpx;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 250rpx;
+  max-height: 600rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 15rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 30rpx;
+  background: #F8F9FF;
+  border-radius: 20rpx;
+  font-size: 32rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+  min-height: 100rpx;
+}
+
+.role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.role-option {
+  background: #F8F9FF;
+  border: 3rpx solid transparent;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  transition: all 0.3s ease;
+}
+
+.role-option.selected {
+  background: linear-gradient(135deg, #FFF5F8 0%, #FECFEF 100%);
+  border-color: #FF9A9E;
+}
+
+.role-emoji {
+  font-size: 40rpx;
+}
+
+.role-name {
+  font-size: 30rpx;
+  color: #2D3436;
+  font-weight: bold;
+  flex: 1;
+}
+
+.role-check {
+  width: 48rpx;
+  height: 48rpx;
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  border-radius: 50%;
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-footer {
+  padding: 30rpx;
+  display: flex;
+  gap: 20rpx;
+  border-top: 2rpx solid #F0F0F0;
+}
+
+.dialog-btn {
+  flex: 1;
+  padding: 25rpx;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.btn-cancel {
+  background: #F8F9FF;
+  color: #636E72;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  color: white;
+  box-shadow: 0 10rpx 30rpx rgba(255,154,158,0.3);
+}

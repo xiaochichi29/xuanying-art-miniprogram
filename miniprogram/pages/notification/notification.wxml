@@ -1,0 +1,48 @@
+<!-- pages/notification/notification.wxml -->
+<view class="notification-page">
+  <!-- 顶部筛选 -->
+  <view class="filter-bar">
+    <view class="filter-item {{currentType === index ? 'active' : ''}}" 
+          wx:for="{{typeList}}" 
+          wx:key="*this"
+          bindtap="switchType"
+          data-index="{{index}}">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 通知列表 -->
+  <view class="container">
+    <view wx:if="{{loading}}" class="loading-wrap">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{filteredNotifications.length > 0}}">
+      <view class="notification-item" wx:for="{{filteredNotifications}}" wx:key="_id"
+            bindtap="goToDetail"
+            data-item="{{item}}">
+        <!-- 图标 -->
+        <view class="item-icon {{item.read ? '' : 'unread'}}">
+          {{item.type === 'system' ? '🔔' : (item.type === 'class' ? '📚' : '✅')}}
+        </view>
+        
+        <!-- 内容 -->
+        <view class="item-content">
+          <view class="item-header">
+            <text class="item-title">{{item.title}}</text>
+            <text wx:if="{{!item.read}}" class="dot"></text>
+          </view>
+          <text class="item-desc">{{item.content}}</text>
+          <view class="item-footer">
+            <text class="time">{{item.createTime ? item.createTime : ''}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无通知</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,71 @@
+<!--pages/admin/student-list.wxml-->
+<view class="student-list-page">
+  <!-- 搜索和筛选区 -->
+  <view class="search-section">
+    <view class="search-box">
+      <icon type="search" size="16" color="#999"></icon>
+      <input 
+        class="search-input" 
+        placeholder="搜索学员姓名或手机号" 
+        bindconfirm="onSearch"
+        value="{{keyword}}"
+      />
+    </view>
+    <picker 
+      class="class-picker"
+      mode="selector" 
+      range="{{classPickerRange}}"
+      bindchange="onClassChange"
+    >
+      <view class="picker-text">
+        {{classPickerRange[selectedClassIndex]}}
+      </view>
+    </picker>
+  </view>
+
+  <!-- 学员列表 -->
+  <scroll-view scroll-y class="list-container">
+    <view wx:if="{{loading}}" class="loading-wrap">
+      <text>加载中...</text>
+    </view>
+    
+    <view wx:elif="{{students.length === 0}}" class="empty-wrap">
+      <text class="empty-icon">👨‍👩‍👧‍👦</text>
+      <text class="empty-text">暂无学员数据</text>
+    </view>
+    
+    <view wx:else>
+      <view class="student-card" wx:for="{{students}}" wx:key="_id">
+        <view class="card-left">
+          <view class="avatar">{{item.name[0]}}</view>
+        </view>
+        <view class="card-center" bindtap="goDetail" data-id="{{item._id}}">
+          <view class="name-row">
+            <text class="name">{{item.name}}</text>
+            <text class="badge" wx:if="{{item.className}}">{{item.className}}</text>
+            <text class="badge badge-parent" wx:if="{{item.parentOpenid}}">家长已关联</text>
+          </view>
+          <view class="info-row">
+            <text wx:if="{{item.phone}}" class="text-muted">{{item.phone}}</text>
+            <text wx:if="{{item.subject}}" class="text-muted">｜{{item.subject}}</text>
+          </view>
+          <view class="hours-row">
+            <text class="hours-text">
+              剩余课时: <text class="hours-num">{{item.remainingHours || 0}}</text>
+              <text class="text-small">/ {{item.totalHours || 0}}</text>
+            </text>
+          </view>
+        </view>
+        <view class="card-right">
+          <button class="btn-small btn-primary" bindtap="goEdit" data-id="{{item._id}}">编辑</button>
+          <button class="btn-small btn-danger" bindtap="deleteStudent" data-id="{{item._id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 浮动添加按钮 -->
+  <view class="add-float" bindtap="goAdd">
+    <text class="add-icon">+</text>
+  </view>
+</view>

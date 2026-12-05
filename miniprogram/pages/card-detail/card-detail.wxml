@@ -1,0 +1,75 @@
+<view class="card-detail-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else>
+    <view class="card-header" wx:if="{{cardInfo}}">
+      <view class="header-bg"></view>
+      <view class="header-content">
+        <text class="card-name">{{cardInfo.cardName}}</text>
+        <view class="status-tag">{{cardInfo.statusText}}</view>
+      </view>
+    </view>
+
+    <view class="container" wx:if="{{cardInfo}}">
+      <view class="stats-card">
+        <view class="stat-item">
+          <text class="stat-value">{{cardInfo.remainingHours}}</text>
+          <text class="stat-label">剩余课时</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{cardInfo.totalHours}}</text>
+          <text class="stat-label">总课时</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{cardInfo.price}}</text>
+          <text class="stat-label">购卡金额</text>
+        </view>
+      </view>
+
+      <view class="progress-section">
+        <view class="progress-bar">
+          <view class="progress-fill" style="{{progressStyle}}"></view>
+        </view>
+        <text class="progress-text">已使用 {{usedHours}} / {{cardInfo.totalHours}} 课时</text>
+      </view>
+
+      <view class="info-card">
+        <view class="info-item">
+          <text class="info-label">有效期至</text>
+          <text class="info-value">{{cardInfo.expireDate}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">开卡时间</text>
+          <text class="info-value">{{cardInfo.createDate}}</text>
+        </view>
+        <view class="info-item" wx:if="{{cardInfo.studentName}}">
+          <text class="info-label">学员</text>
+          <text class="info-value">{{cardInfo.studentName}}</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">课时变动记录</view>
+        <view wx:if="{{transactions.length > 0}}">
+          <view class="transaction-item" wx:for="{{transactions}}" wx:key="_id">
+            <view class="transaction-header">
+              <text class="transaction-type">{{item.typeText}}</text>
+              <text class="transaction-date">{{item.formatDate}}</text>
+            </view>
+            <view class="transaction-body">
+              <text class="transaction-hours" wx:if="{{item.hoursText}}">{{item.hoursText}}</text>
+              <text class="transaction-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty">
+          <text class="empty-text">暂无变动记录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+<view class="page">
+  <view class="header">
+    <text class="title">推荐有礼</text>
+    <text class="subtitle">推荐学员报名，双方都有奖励！</text>
+  </view>
+
+  <!-- 推荐码卡片 -->
+  <view class="code-card">
+    <view class="card-title">我的推荐码</view>
+    <view class="code-wrapper" bindtap="copyCode">
+      <text class="code" wx:if="{{recommendCode}}">{{recommendCode}}</text>
+      <text class="code-empty" wx:else>生成中...</text>
+    </view>
+    <view class="code-hint">点击复制推荐码</view>
+    <view class="stats">
+      <view class="stat-item">
+        <text class="stat-num">{{recommendCount}}</text>
+        <text class="stat-label">已推荐</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <view class="actions">
+    <button class="btn-share" open-type="share">
+      <text class="btn-icon">📤</text>
+      分享给好友
+    </button>
+  </view>
+
+  <!-- 活动规则 -->
+  <view class="rules">
+    <view class="rules-title">活动规则</view>
+    <view class="rules-list">
+      <text class="rule-item">1. 分享您的推荐码给好友</text>
+      <text class="rule-item">2. 好友报名时填写您的推荐码</text>
+      <text class="rule-item">3. 好友成功报名后，双方都可获得奖励</text>
+      <text class="rule-item">4. 奖励包括优惠券或课时，具体以活动为准</text>
+    </view>
+  </view>
+
+  <!-- 推荐记录 -->
+  <view class="records" wx:if="{{recommendRecords.length > 0}}">
+    <view class="section-title">推荐记录</view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{recommendRecords}}" wx:key="_id">
+        <view class="record-info">
+          <text class="record-name">{{item.newStudentName}}</text>
+          <text class="record-time">{{item.createTime}}</text>
+        </view>
+        <view class="record-status">
+          <text class="status {{item.status === 'completed' ? 'completed' : 'pending'}}">
+            {{item.status === 'completed' ? '已奖励' : '待确认'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

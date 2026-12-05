@@ -1,0 +1,176 @@
+<view class="admin-page">
+  <!-- 加载骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton">
+    <view class="skeleton-header"></view>
+    <view class="skeleton-card"></view>
+    <view class="skeleton-card"></view>
+  </view>
+
+  <view wx:else>
+    <!-- 头部 -->
+    <view class="admin-header">
+      <!-- 顶部操作栏 -->
+      <view class="notification-bar">
+        <view wx:if="{{showSwitchRole}}" class="switch-role-btn" bindtap="switchRole">
+          <text class="role-icon">👤</text>
+          <text class="role-text">管理端</text>
+        </view>
+      </view>
+      
+      <view class="header-content">
+        <view class="header-center">
+          <view class="avatar avatar-large">管</view>
+          <view class="ml-20 flex-column">
+            <text class="text-large text-bold" style="color: #fff;">管理后台</text>
+            <text class="text-small mt-10" style="color: rgba(255,255,255,0.8);">艺培教务系统</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="container">
+      <!-- 数据概览 -->
+      <view class="data-section">
+        <view class="data-grid">
+          <view class="data-card">
+            <text class="data-num">{{stats.totalStudents || 0}}</text>
+            <text class="data-label">学员总数</text>
+          </view>
+          <view class="data-card">
+            <text class="data-num">{{stats.totalTeachers || 0}}</text>
+            <text class="data-label">老师数量</text>
+          </view>
+          <view class="data-card">
+            <text class="data-num">{{stats.todayCheckin || 0}}</text>
+            <text class="data-label">今日考勤</text>
+          </view>
+          <view class="data-card">
+            <text class="data-num">{{stats.lowHours || 0}}</text>
+            <text class="data-label">课时不足</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 分组菜单 -->
+      <view class="menu-section">
+        <!-- 教务管理 -->
+        <view class="menu-group">
+          <view class="group-title">教务管理</view>
+          <view class="menu-grid">
+            <view class="menu-item" bindtap="goStudentManage">
+              <view class="menu-icon" style="background: #2563eb;">👦</view>
+              <text class="menu-text">学员管理</text>
+            </view>
+            <view class="menu-item" bindtap="goClassManage">
+              <view class="menu-icon" style="background: #1d4ed8;">🏫</view>
+              <text class="menu-text">班级管理</text>
+            </view>
+            <view class="menu-item" bindtap="goTeacherManage">
+              <view class="menu-icon" style="background: #3b82f6;">👨‍🏫</view>
+              <text class="menu-text">老师管理</text>
+            </view>
+            <view class="menu-item" bindtap="goCardManage">
+              <view class="menu-icon" style="background: #60a5fa;">💳</view>
+              <text class="menu-text">课时卡管理</text>
+            </view>
+            <view class="menu-item" bindtap="goScheduleManage">
+              <view class="menu-icon" style="background: #93c5fd;">📅</view>
+              <text class="menu-text">排课管理</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 营销管理 -->
+        <view class="menu-group">
+          <view class="group-title">营销管理</view>
+          <view class="menu-grid">
+            <view class="menu-item" bindtap="goPackageManage">
+              <view class="menu-icon" style="background: #f59e0b;">📦</view>
+              <text class="menu-text">套餐管理</text>
+            </view>
+            <view class="menu-item" bindtap="goCouponManage">
+              <view class="menu-icon" style="background: #ec4899;">🎫</view>
+              <text class="menu-text">优惠券管理</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 报表统计 -->
+        <view class="menu-group">
+          <view class="group-title">报表统计</view>
+          <view class="menu-grid">
+            <view class="menu-item" bindtap="goFinance">
+              <view class="menu-icon" style="background: #dc2626;">💰</view>
+              <text class="menu-text">财务统计</text>
+            </view>
+            <view class="menu-item" bindtap="goCharts">
+              <view class="menu-icon" style="background: #f59e0b;">📊</view>
+              <text class="menu-text">数据可视化</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 日记管理 -->
+        <view class="menu-group">
+          <view class="group-title">日记管理</view>
+          <view class="menu-grid">
+            <view class="menu-item">
+              <view class="menu-icon" style="background: #059669;">✅</view>
+              <text class="menu-text">消课记录</text>
+            </view>
+            <view class="menu-item">
+              <view class="menu-icon" style="background: #10b981;">💵</view>
+              <text class="menu-text">充值记录</text>
+            </view>
+            <view class="menu-item">
+              <view class="menu-icon" style="background: #34d399;">📝</view>
+              <text class="menu-text">请假记录</text>
+            </view>
+            <view class="menu-item">
+              <view class="menu-icon" style="background: #6ee7b7;">👧</view>
+              <text class="menu-text">学员事件</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 内容管理 -->
+        <view class="menu-group">
+          <view class="group-title">内容管理</view>
+          <view class="menu-grid">
+            <view class="menu-item" bindtap="goShowcaseManage">
+              <view class="menu-icon" style="background: #8b5cf6;">🏛️</view>
+              <text class="menu-text">校区展示</text>
+            </view>
+            <view class="menu-item" bindtap="goUserManage">
+              <view class="menu-icon" style="background: #a78bfa;">👥</view>
+              <text class="menu-text">用户角色</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 系统管理 -->
+        <view class="menu-group">
+          <view class="group-title">系统管理</view>
+          <view class="menu-grid">
+            <view class="menu-item" bindtap="goOrgInfo">
+              <view class="menu-icon" style="background: #f59e0b;">🏢</view>
+              <text class="menu-text">机构信息</text>
+            </view>
+            <view class="menu-item" bindtap="goSystemConfig">
+              <view class="menu-icon" style="background: #6366f1;">⚙️</view>
+              <text class="menu-text">系统参数</text>
+            </view>
+            <view class="menu-item" bindtap="goOperationLogs">
+              <view class="menu-icon" style="background: #64748b;">📝</view>
+              <text class="menu-text">操作日志</text>
+            </view>
+            <view class="menu-item" bindtap="goToSettings">
+              <view class="menu-icon" style="background: #10b981;">🔧</view>
+              <text class="menu-text">系统工具</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

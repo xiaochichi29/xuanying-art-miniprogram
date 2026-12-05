@@ -1,0 +1,296 @@
+.checkin-page {
+  min-height: 100vh;
+  padding-bottom: 180rpx;
+}
+
+.class-header {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  padding: 48rpx 36rpx;
+  color: #fff;
+  box-shadow: 0 12rpx 40rpx rgba(124, 58, 237, 0.35);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.course-name {
+  font-size: 38rpx;
+  font-weight: 700;
+  margin-right: 24rpx;
+}
+
+.header-info {
+  display: flex;
+  gap: 36rpx;
+  font-size: 26rpx;
+  opacity: 0.9;
+  margin-bottom: 12rpx;
+}
+
+.header-time {
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.stats-bar {
+  display: flex;
+  background: #ffffff;
+  padding: 36rpx 24rpx;
+  margin: 30rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(15, 23, 42, 0.06);
+  border: 1rpx solid rgba(148, 163, 184, 0.1);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  display: block;
+  color: #1e293b;
+}
+
+.stat-num.present {
+  color: #059669;
+}
+
+.stat-num.absent {
+  color: #dc2626;
+}
+
+.stat-num.leave {
+  color: #d97706;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-top: 10rpx;
+  font-weight: 600;
+}
+
+.student-list {
+  background: #ffffff;
+  margin: 0 30rpx;
+  border-radius: 24rpx;
+  padding: 36rpx;
+  box-shadow: 0 8rpx 32rpx rgba(15, 23, 42, 0.06);
+  border: 1rpx solid rgba(148, 163, 184, 0.1);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 2rpx solid #f1f5f9;
+}
+
+.student-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 2rpx solid #f8fafc;
+}
+
+.student-item:last-child {
+  border-bottom: none;
+}
+
+.student-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: 700;
+  margin-right: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.bg-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.bg-red {
+  background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+}
+
+.bg-gray {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+}
+
+.student-info {
+  flex: 1;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.status-tag {
+  padding: 10rpx 24rpx;
+  border-radius: 50rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.tag-success {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #059669;
+}
+
+.tag-danger {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #dc2626;
+}
+
+.tag-default {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #64748b;
+}
+
+.review-btn {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  margin-left: 24rpx;
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  border-radius: 50%;
+  color: #7c3aed;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 24rpx 30rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 32rpx rgba(15, 23, 42, 0.08);
+  border-top: 1rpx solid rgba(148, 163, 184, 0.1);
+}
+
+.btn-large {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  color: #fff;
+  border-radius: 60rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(124, 58, 237, 0.35);
+  letter-spacing: 1rpx;
+  transition: all 0.3s ease;
+}
+
+.btn-large:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(124, 58, 237, 0.25);
+}
+
+.btn-large[disabled] {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+  color: #64748b;
+  box-shadow: none;
+}
+
+.skeleton {
+  padding: 30rpx;
+}
+
+.skeleton-header {
+  height: 320rpx;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.skeleton-card {
+  height: 400rpx;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.empty-small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 0;
+}
+
+.batch-actions {
+  background: #ffffff;
+  margin: 0 30rpx 30rpx;
+  border-radius: 24rpx;
+  padding: 30rpx 36rpx;
+  box-shadow: 0 8rpx 32rpx rgba(15, 23, 42, 0.06);
+  border: 1rpx solid rgba(148, 163, 184, 0.1);
+}
+
+.batch-buttons {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.btn-small {
+  flex: 1;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: 40rpx;
+  border: none;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.btn-small.btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+}
+
+.completed-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.completed-actions .btn-large {
+  flex: 1;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #475569;
+  box-shadow: 0 4rpx 16rpx rgba(148, 163, 184, 0.2);
+}

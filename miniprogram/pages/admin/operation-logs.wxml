@@ -1,0 +1,73 @@
+<view class="operation-logs-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="container">
+    <view class="filter-section">
+      <view class="filter-row">
+        <view class="filter-item">
+          <text class="filter-label">类型</text>
+          <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{currentTypeIndex}}" bindchange="onTypeChange">
+            <view class="picker-box">
+              <text class="picker-text">{{currentTypeLabel}}</text>
+              <text class="picker-arrow">▾</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="filter-row">
+        <view class="filter-item">
+          <text class="filter-label">开始</text>
+          <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+            <view class="picker-box">
+              <text class="picker-text">{{startDate || '请选择'}}</text>
+              <text class="picker-arrow">▾</text>
+            </view>
+          </picker>
+        </view>
+        <view class="filter-item">
+          <text class="filter-label">结束</text>
+          <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="picker-box">
+              <text class="picker-text">{{endDate || '请选择'}}</text>
+              <text class="picker-arrow">▾</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="filter-buttons">
+        <button class="filter-btn reset-btn" bindtap="onReset">重置</button>
+        <button class="filter-btn apply-btn" bindtap="onFilter">筛选</button>
+      </view>
+    </view>
+
+    <view class="action-section">
+      <button class="clear-btn" bindtap="onClearOldLogs">清理30天前旧日志</button>
+    </view>
+
+    <view class="logs-list">
+      <view wx:if="{{logs.length === 0}}" class="empty-state">
+        <text class="empty-icon">📝</text>
+        <text class="empty-text">暂无操作日志</text>
+      </view>
+
+      <view wx:for="{{logs}}" wx:key="_id" class="log-item">
+        <view class="log-header">
+          <view class="log-type">
+            <text class="type-icon">{{item.typeIcon}}</text>
+            <text class="type-label">{{item.module || '其他'}}</text>
+          </view>
+          <text class="log-time">{{item.formatTime}}</text>
+        </view>
+        <view class="log-content">
+          <view class="log-action">{{item.action}}</view>
+          <view wx:if="{{item.detail}}" class="log-detail">{{item.detail}}</view>
+        </view>
+        <view class="log-footer">
+          <text class="operator">操作人：{{item.operatorName || '未知'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

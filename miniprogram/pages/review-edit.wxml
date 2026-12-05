@@ -1,0 +1,80 @@
+<!-- pages/review-edit.wxml -->
+<view class="review-edit-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="container">
+    <!-- 基本信息 -->
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">学员</text>
+        <text class="info-value">{{studentName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">班级</text>
+        <text class="info-value">{{className}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">日期</text>
+        <text class="info-value">{{date}}</text>
+      </view>
+    </view>
+
+    <!-- 评分 -->
+    <view class="form-card">
+      <view class="form-title">课堂表现</view>
+      <view class="rating-row">
+        <block wx:for="{{5}}" wx:key="index">
+          <view 
+            class="star {{index < rating ? 'active' : ''}}" 
+            data-rating="{{index + 1}}"
+            bindtap="onRatingChange"
+          >
+            {{index < rating ? '★' : '☆'}}
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 点评内容 -->
+    <view class="form-card">
+      <view class="form-title">点评内容</view>
+      <textarea 
+        class="textarea" 
+        placeholder="请输入对学员的课堂点评..." 
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="500"
+      />
+      <view class="char-count">{{content.length}}/500</view>
+    </view>
+
+    <!-- 图片 -->
+    <view class="form-card">
+      <view class="form-title">课堂照片</view>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="index">
+          <image class="image" src="{{item}}" mode="aspectFill" />
+          <view class="delete-btn" data-index="{{index}}" bindtap="removeImage">×</view>
+        </view>
+        <view class="image-add" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交 -->
+    <view class="submit-bar">
+      <button 
+        class="btn-primary btn-large" 
+        bindtap="submit" 
+        disabled="{{submitting}}"
+        loading="{{submitting}}"
+      >
+        {{reviewId ? '更新点评' : '发布点评'}}
+      </button>
+    </view>
+  </view>
+</view>

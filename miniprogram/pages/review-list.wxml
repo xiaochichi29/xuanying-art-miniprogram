@@ -1,0 +1,67 @@
+<!-- pages/review-list.wxml -->
+<view class="review-list-page">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="student-info">
+      <view class="avatar">{{studentName[0]}}</view>
+      <view class="info">
+        <text class="name">{{studentName}} 的课堂记录</text>
+        <text class="count">共 {{reviews.length}} 条点评</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 列表 -->
+  <view wx:else class="container">
+    <view wx:if="{{reviews.length > 0}}">
+      <view class="review-card" wx:for="{{reviews}}" wx:key="_id">
+        <!-- 头部 -->
+        <view class="review-header">
+          <view class="left">
+            <text class="teacher-name">{{item.teacherName}}</text>
+            <text class="class-name">{{item.className}}</text>
+          </view>
+          <text class="date">{{item.formatDate}}</text>
+        </view>
+
+        <!-- 评分 -->
+        <view class="rating-row" wx:if="{{item.rating}}">
+          <text class="stars">{{item.stars}}</text>
+        </view>
+
+        <!-- 内容 -->
+        <view class="content" wx:if="{{item.content}}">
+          {{item.content}}
+        </view>
+
+        <!-- 图片 -->
+        <view class="image-grid" wx:if="{{item.images && item.images.length > 0}}">
+          <image 
+            class="image" 
+            src="{{img}}" 
+            wx:for="{{item.images}}" 
+            wx:for-item="img" 
+            wx:key="*this"
+            mode="aspectFill"
+            data-url="{{img}}"
+            bindtap="previewImage"
+          />
+        </view>
+
+        <!-- 日期标签 -->
+        <view class="date-tag" wx:if="{{item.date}}">
+          {{item.date}}
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty">
+      <text class="empty-text">暂无课堂点评</text>
+    </view>
+  </view>
+</view>

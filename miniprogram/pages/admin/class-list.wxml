@@ -1,0 +1,47 @@
+<view class="class-list-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{classes.length === 0}}" class="empty-wrap">
+    <text class="empty-icon">🏫</text>
+    <text class="empty-text">暂无班级数据</text>
+  </view>
+
+  <view wx:else>
+    <view class="class-card" wx:for="{{classes}}" wx:key="_id">
+      <view class="card-top">
+        <view class="flex-between">
+          <text class="name">{{item.name}}</text>
+          <view class="tag {{item.status === 'active' ? 'tag-success' : 'tag-default'}}">
+            {{item.status === 'active' ? '启用' : '停用'}}
+          </view>
+        </view>
+      </view>
+
+      <view class="card-mid">
+        <view class="info-row" wx:if="{{item.subject || item.level}}">
+          <text class="text-muted">{{item.subject || ''}}{{item.subject && item.level ? ' · ' : ''}}{{item.level || ''}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.teacherName}}">
+          <text class="text-muted">老师：{{item.teacherName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="text-muted">人数：{{item.studentCount || 0}}{{item.maxStudents ? ' / ' + item.maxStudents : ''}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.classroom}}">
+          <text class="text-muted">教室：{{item.classroom}}</text>
+        </view>
+      </view>
+
+      <view class="card-bottom">
+        <button class="btn-small btn-primary" bindtap="goEdit" data-id="{{item._id}}">编辑</button>
+        <button class="btn-small btn-danger ml-16" bindtap="deleteClass" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-float" bindtap="goAdd">
+    <text class="add-icon">+</text>
+  </view>
+</view>

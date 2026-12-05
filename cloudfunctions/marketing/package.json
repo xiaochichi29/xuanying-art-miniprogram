@@ -1,0 +1,9 @@
+{
+  "name": "marketing",
+  "version": "1.0.0",
+  "description": "营销活动模块 - 优惠券、老带新推荐",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

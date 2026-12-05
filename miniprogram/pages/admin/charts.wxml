@@ -1,0 +1,81 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-page">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else>
+    <!-- 学员增长趋势 -->
+    <view class="card">
+      <view class="card-title">📈 学员增长趋势</view>
+      <view class="chart-container">
+        <view class="bar-chart">
+          <view class="chart-row" wx:for="{{studentGrowthData}}" wx:key="month">
+            <view class="chart-label">{{item.month}}</view>
+            <view class="chart-bar-wrapper">
+              <view class="chart-bar" style="width: {{item.count / getMaxValue(studentGrowthData, 'count') * 100}}%;">
+                <text class="chart-value">{{item.count}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="chart-legend">
+          <view class="legend-item">
+            <view class="legend-dot" style="background: #4A90E2;"></view>
+            <text class="text-small text-muted">学员总数</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-dot" style="background: #52c41a;"></view>
+            <text class="text-small text-muted">当月新增</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 考勤统计 -->
+    <view class="card">
+      <view class="card-title">📋 近7天考勤统计</view>
+      <view class="chart-container">
+        <view class="line-chart">
+          <view class="chart-x-axis">
+            <view class="x-label" wx:for="{{attendanceData}}" wx:key="date">{{item.date}}</view>
+          </view>
+          <view class="chart-bars-row">
+            <view class="chart-bars-group" wx:for="{{attendanceData}}" wx:key="date">
+              <view class="mini-bar" style="height: {{item.present / 40 * 100}}%; background: #4A90E2;"></view>
+              <view class="mini-bar" style="height: {{item.absent / 40 * 100}}%; background: #ff4d4f;"></view>
+            </view>
+          </view>
+        </view>
+        <view class="chart-legend">
+          <view class="legend-item">
+            <view class="legend-dot" style="background: #4A90E2;"></view>
+            <text class="text-small text-muted">出勤</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-dot" style="background: #ff4d4f;"></view>
+            <text class="text-small text-muted">缺勤</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 科目分布 -->
+    <view class="card">
+      <view class="card-title">🎨 科目分布</view>
+      <view class="chart-container">
+        <view class="pie-chart">
+          <view class="pie-legend">
+            <view class="pie-item" wx:for="{{subjectDistribution}}" wx:key="name">
+              <view class="pie-color" style="background: {{item.color}};"></view>
+              <view class="pie-info">
+                <text class="text-bold">{{item.name}}</text>
+                <text class="text-small text-muted">{{item.count}}人</text>
+              </view>
+              <view class="pie-percent">{{Math.round(item.count / 110 * 100)}}%</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

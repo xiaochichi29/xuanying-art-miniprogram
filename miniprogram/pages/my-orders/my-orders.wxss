@@ -1,0 +1,138 @@
+
+/* pages/my-orders/my-orders.wxss */
+.orders-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.loading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #999;
+}
+
+.container {
+  padding: 30rpx;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.package-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.order-status {
+  font-size: 24rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+}
+
+.order-status.paid {
+  background: linear-gradient(135deg, #E8F7EF 0%, #C8F7E3 100%);
+  color: #10B981;
+}
+
+.order-status.pending {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 100%);
+  color: #F59E0B;
+}
+
+.order-status.cancelled,
+.order-status.refunded {
+  background: #f5f5f5;
+  color: #999;
+}
+
+.order-body {
+  padding: 30rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+.price {
+  font-size: 36rpx;
+  font-weight: bold;
+  background: linear-gradient(135deg, #FF9A9E 0%, #A18CD1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.order-footer {
+  padding: 20rpx 30rpx;
+  background: #fafafa;
+}
+
+.order-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #999;
+}
+

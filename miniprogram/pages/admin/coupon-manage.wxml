@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="header">
+    <text class="title">优惠券管理</text>
+    <button class="btn-add" bindtap="onAddTap">创建优惠券</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{coupons.length === 0}}" class="empty">
+    <text class="empty-icon">🎫</text>
+    <text class="empty-text">暂无优惠券</text>
+  </view>
+
+  <view wx:else class="list">
+    <view class="item" wx:for="{{coupons}}" wx:key="_id">
+      <view class="item-left">
+        <view class="coupon-value">
+          <text class="symbol" wx:if="{{item.type === 'discount'}}">{{item.value}}折</text>
+          <text class="symbol" wx:else>¥{{item.value}}</text>
+        </view>
+        <view class="coupon-info">
+          <text class="name">{{item.name}}</text>
+          <text class="desc" wx:if="{{item.minAmount}}">满{{item.minAmount}}元可用</text>
+          <text class="date">有效期：{{item.startTime}} ~ {{item.endTime}}</text>
+          <text class="count">已发放{{item.issuedCount}}/{{item.totalCount}}张，已使用{{item.usedCount}}张</text>
+        </view>
+      </view>
+      <view class="item-right">
+        <button class="btn-issue" bindtap="onIssueTap" data-item="{{item}}">发放</button>
+        <button class="btn-edit" bindtap="onEditTap" data-item="{{item}}">编辑</button>
+      </view>
+    </view>
+  </view>
+
+  <coupon-edit
+    wx:if="{{showAddDialog}}"
+    editData="{{editData}}"
+    bindclose="onCloseAddDialog"
+    bindsuccess="onSaveSuccess"
+  ></coupon-edit>
+
+  <issue-dialog
+    wx:if="{{showIssueDialog}}"
+    coupon="{{currentCoupon}}"
+    students="{{myStudents}}"
+    bindclose="onCloseIssueDialog"
+    bindconfirm="onConfirmIssue"
+  ></issue-dialog>
+</view>

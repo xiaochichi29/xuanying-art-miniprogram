@@ -1,0 +1,127 @@
+<view class="dialog-mask" bindtap="onClose">
+  <view class="dialog-content" catchtap="stopPropagation">
+    <view class="dialog-header">
+      <text class="dialog-title">{{editData ? '编辑内容' : '添加内容'}}</text>
+      <text class="dialog-close" bindtap="onClose">×</text>
+    </view>
+    
+    <scroll-view class="dialog-body" scroll-y>
+      <!-- 标题 -->
+      <view class="form-item">
+        <text class="form-label">标题 *</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入标题" 
+          value="{{formData.title}}"
+          data-field="title"
+          bindinput="onInput"
+        />
+      </view>
+
+      <!-- 描述 -->
+      <view class="form-item">
+        <text class="form-label">描述</text>
+        <textarea 
+          class="form-textarea" 
+          placeholder="请输入描述" 
+          value="{{formData.description}}"
+          data-field="description"
+          bindinput="onInput"
+        />
+      </view>
+
+      <!-- 类型 -->
+      <view class="form-item">
+        <text class="form-label">类型</text>
+        <picker 
+          mode="selector" 
+          range="{{typeOptions}}" 
+          range-key="label"
+          value="{{typeIndex}}"
+          bindchange="onTypeChange"
+        >
+          <view class="form-picker">
+            {{typeOptions[typeIndex].label}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 图片上传 -->
+      <view class="form-item">
+        <text class="form-label">图片 *</text>
+        <view class="upload-area" bindtap="onImageTap">
+          <image wx:if="{{formData.image}}" class="upload-image" src="{{formData.image}}" mode="aspectFill"></image>
+          <view wx:else class="upload-placeholder">
+            <text class="upload-icon">📷</text>
+            <text class="upload-text">点击上传图片</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 日期 -->
+      <view class="form-item">
+        <text class="form-label">日期</text>
+        <picker 
+          mode="date" 
+          value="{{formData.date}}"
+          data-field="date"
+          bindchange="onInput"
+        >
+          <view class="form-picker">
+            {{formData.date || '请选择日期'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 标签 -->
+      <view class="form-item">
+        <text class="form-label">标签</text>
+        <input 
+          class="form-input" 
+          placeholder="如：热门、新品等" 
+          value="{{formData.tag}}"
+          data-field="tag"
+          bindinput="onInput"
+        />
+      </view>
+
+      <!-- 排序 -->
+      <view class="form-item">
+        <text class="form-label">排序值</text>
+        <input 
+          class="form-input" 
+          type="number"
+          placeholder="数字越大越靠前" 
+          value="{{formData.sort}}"
+          data-field="sort"
+          bindinput="onInput"
+        />
+      </view>
+
+      <!-- 轮播图 -->
+      <view class="form-item">
+        <text class="form-label">设为轮播图</text>
+        <switch 
+          checked="{{formData.isBanner}}"
+          data-field="isBanner"
+          bindchange="onSwitchChange"
+        />
+      </view>
+
+      <!-- 推荐 -->
+      <view class="form-item">
+        <text class="form-label">设为推荐</text>
+        <switch 
+          checked="{{formData.isRecommend}}"
+          data-field="isRecommend"
+          bindchange="onSwitchChange"
+        />
+      </view>
+    </scroll-view>
+
+    <view class="dialog-footer">
+      <button class="btn-cancel" bindtap="onClose">取消</button>
+      <button class="btn-save" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,77 @@
+<!-- pages/admin/finance.wxml -->
+<view class="finance-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="container">
+    <!-- 时间筛选 -->
+    <view class="filter-card">
+      <view class="filter-row">
+        <view class="filter-item">
+          <text class="filter-label">开始</text>
+          <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+            <view class="picker-value">{{startDate || '请选择'}}</view>
+          </picker>
+        </view>
+        <text class="filter-split">-</text>
+        <view class="filter-item">
+          <text class="filter-label">结束</text>
+          <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="picker-value">{{endDate || '请选择'}}</view>
+          </picker>
+        </view>
+        <button class="btn-filter" bindtap="onFilter">查询</button>
+      </view>
+    </view>
+
+    <!-- 收入统计 -->
+    <view class="stat-card">
+      <view class="stat-header">
+        <text class="stat-title">收入统计</text>
+        <text class="stat-period">{{startDate}} 至 {{endDate}}</text>
+      </view>
+      <view class="stat-grid">
+        <view class="stat-item">
+          <text class="stat-num text-danger">¥{{stats.totalIncome || 0}}</text>
+          <text class="stat-label">总收入</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num text-primary">{{stats.cardCount || 0}}</text>
+          <text class="stat-label">课时卡数量</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num text-success">{{stats.totalHours || 0}}</text>
+          <text class="stat-label">课时总量</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消课统计 -->
+    <view class="stat-card">
+      <view class="stat-header">
+        <text class="stat-title">消课统计</text>
+      </view>
+      <view class="stat-grid">
+        <view class="stat-item">
+          <text class="stat-num text-warning">{{stats.periodUsedHours || 0}}</text>
+          <text class="stat-label">期间消课</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num text-info">{{stats.totalUsedHours || 0}}</text>
+          <text class="stat-label">总消课</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 说明 -->
+    <view class="tip-card">
+      <view class="tip-title">💡 说明</view>
+      <view class="tip-content">
+        <view class="tip-item">• 收入统计基于课时卡的价格</view>
+        <view class="tip-item">• 消课统计基于点名记录</view>
+        <view class="tip-item">• 默认显示本月数据</view>
+      </view>
+    </view>
+  </view>
+</view>

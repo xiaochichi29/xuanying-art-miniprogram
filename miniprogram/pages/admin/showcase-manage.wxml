@@ -1,0 +1,58 @@
+<view class="manage-page">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <picker 
+      mode="selector" 
+      range="{{typeOptions}}" 
+      range-key="label"
+      value="{{filterIndex}}"
+      bindchange="onFilterChange"
+    >
+      <view class="picker-btn">
+        <text>{{typeOptions[filterIndex].label}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+    <button class="add-btn" bindtap="onAddTap">
+      <text class="add-icon">+</text>
+      <text>添加内容</text>
+    </button>
+  </view>
+
+  <!-- 内容列表 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{showcaseList.length === 0}}" class="empty-container">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无内容</text>
+  </view>
+
+  <view wx:else class="list-container">
+    <view class="list-item" wx:for="{{showcaseList}}" wx:key="_id">
+      <view class="item-left">
+        <image class="item-image" src="{{item.image || item.images[0]}}" mode="aspectFill"></image>
+        <view class="item-info">
+          <view class="item-title">{{item.title}}</view>
+          <view class="item-meta">
+            <text class="item-type">{{item.typeLabel}}</text>
+            <text class="item-date">{{item.createTime}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="item-right">
+        <button class="btn-edit" bindtap="onEditTap" data-item="{{item}}">编辑</button>
+        <button class="btn-delete" bindtap="onDeleteTap" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加/编辑弹窗 -->
+  <showcase-edit 
+    wx:if="{{showAddDialog}}"
+    editData="{{editData}}"
+    bindclose="onCloseDialog"
+    bindsuccess="onSaveSuccess"
+  ></showcase-edit>
+</view>

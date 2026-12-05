@@ -1,0 +1,40 @@
+<view class="dialog-mask" bindtap="onClose">
+  <view class="dialog-content" catchtap="stopPropagation">
+    <view class="dialog-header">
+      <text class="dialog-title">发放优惠券</text>
+      <text class="dialog-close" bindtap="onClose">×</text>
+    </view>
+    
+    <view class="dialog-body">
+      <view class="coupon-info">
+        <text class="coupon-name">{{coupon.name}}</text>
+        <text class="coupon-value">
+          <text wx:if="{{coupon.type === 'discount'}}">{{coupon.value}}折</text>
+          <text wx:else>¥{{coupon.value}}</text>
+        </text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">选择学员 *</text>
+        <picker 
+          wx:if="{{students.length > 0}}"
+          mode="selector" 
+          range="{{students}}" 
+          range-key="name"
+          value="0"
+          bindchange="onStudentChange"
+        >
+          <view class="picker">
+            {{selectedStudentName || '请选择学员'}}
+          </view>
+        </picker>
+        <text wx:else class="text-muted">暂无学员</text>
+      </view>
+    </view>
+
+    <view class="dialog-footer">
+      <button class="btn-cancel" bindtap="onClose">取消</button>
+      <button class="btn-confirm" bindtap="onConfirm">确认发放</button>
+    </view>
+  </view>
+</view>

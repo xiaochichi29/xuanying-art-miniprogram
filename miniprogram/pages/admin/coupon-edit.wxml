@@ -1,0 +1,117 @@
+<view class="dialog-mask" bindtap="onClose">
+  <view class="dialog-content" catchtap="stopPropagation">
+    <view class="dialog-header">
+      <text class="dialog-title">{{editData ? '编辑优惠券' : '创建优惠券'}}</text>
+      <text class="dialog-close" bindtap="onClose">×</text>
+    </view>
+    
+    <scroll-view class="dialog-body" scroll-y>
+      <view class="form-item">
+        <text class="label">优惠券名称 *</text>
+        <input 
+          class="input" 
+          placeholder="例如：新学员专享券" 
+          value="{{formData.name}}"
+          data-field="name"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">优惠券类型 *</text>
+        <picker 
+          mode="selector" 
+          range="{{typeOptions}}" 
+          range-key="label"
+          value="{{typeIndex}}"
+          bindchange="onTypeChange"
+        >
+          <view class="picker">
+            {{currentTypeLabel}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">优惠金额/折扣 *</text>
+        <input 
+          class="input" 
+          type="digit"
+          placeholder="{{formData.type === 'discount' ? '例如：8.8（表示8.8折）' : '例如：50'}}" 
+          value="{{formData.value}}"
+          data-field="value"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item" wx:if="{{formData.type === 'threshold'}}">
+        <text class="label">满减门槛 *</text>
+        <input 
+          class="input" 
+          type="digit"
+          placeholder="例如：100（满100可用）" 
+          value="{{formData.minAmount}}"
+          data-field="minAmount"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">发放数量 *</text>
+        <input 
+          class="input" 
+          type="number"
+          placeholder="例如：100" 
+          value="{{formData.totalCount}}"
+          data-field="totalCount"
+          bindinput="onInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">有效期开始 *</text>
+        <picker 
+          mode="date" 
+          value="{{formData.startTime}}"
+          data-field="startTime"
+          bindchange="onInput"
+        >
+          <view class="picker">
+            {{formData.startTime || '请选择'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">有效期结束 *</text>
+        <picker 
+          mode="date" 
+          value="{{formData.endTime}}"
+          data-field="endTime"
+          bindchange="onInput"
+        >
+          <view class="picker">
+            {{formData.endTime || '请选择'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">排序值</text>
+        <input 
+          class="input" 
+          type="number"
+          placeholder="数字越大越靠前" 
+          value="{{formData.sort}}"
+          data-field="sort"
+          bindinput="onInput"
+        />
+      </view>
+    </scroll-view>
+
+    <view class="dialog-footer">
+      <button class="btn-cancel" bindtap="onClose">取消</button>
+      <button class="btn-save" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

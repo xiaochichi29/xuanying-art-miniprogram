@@ -1,0 +1,157 @@
+<!--pages/admin/student-edit.wxml-->
+<view class="student-edit-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="form-container">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <label class="label">学员姓名 *</label>
+        <input class="input" placeholder="请输入学员姓名" value="{{name}}" bindinput="onNameInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">性别</label>
+        <picker class="picker" mode="selector" range="{{genders}}" bindchange="onGenderChange">
+          <view class="picker-value">{{gender}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <label class="label">联系电话</label>
+        <input class="input" type="number" placeholder="请输入联系电话" value="{{phone}}" bindinput="onPhoneInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">出生日期</label>
+        <picker class="picker" mode="date" value="{{birthday}}" bindchange="onBirthdayChange">
+          <view class="picker-value">{{birthday || '请选择'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 学习信息 -->
+    <view class="form-section">
+      <view class="section-title">学习信息</view>
+      
+      <view class="form-item">
+        <label class="label">科目</label>
+        <input class="input" placeholder="如：中国舞、美术、书法" value="{{subject}}" bindinput="onSubjectInput" />
+      </view>
+
+      <view class="form-item">
+        <label class="label">班级</label>
+        <picker class="picker" mode="selector" range="{{classes}}" range-key="name" bindchange="onClassChange">
+          <view class="picker-value">{{className || '请选择班级'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 家长信息 -->
+    <view class="form-section">
+      <view class="section-title">家长信息</view>
+      
+      <view class="form-item">
+        <label class="label">家长姓名</label>
+        <input class="input" placeholder="请输入家长姓名" value="{{parentName}}" bindinput="onParentNameInput" />
+      </view>
+      
+      <view wx:if="{{isEdit}}" class="form-item">
+        <label class="label">关联家长账号</label>
+        <view class="parent-link-box">
+          <input 
+            class="input flex-1" 
+            placeholder="搜索家长手机号或微信昵称" 
+            value="{{searchParentKeyword}}" 
+            bindinput="onSearchParentKeywordInput" 
+          />
+          <button class="btn-search-small" bindtap="searchParent">搜索</button>
+        </view>
+        <view wx:if="{{parentOpenid}}" class="linked-parent-info">
+          <text class="linked-text">已关联家长账号</text>
+          <button class="btn-unlink" bindtap="unlinkParent">解除关联</button>
+        </view>
+        <view wx:if="{{searchParentResults && searchParentResults.length > 0}}" class="search-parent-results">
+          <view 
+            class="parent-result-item" 
+            wx:for="{{searchParentResults}}" 
+            wx:key="_id"
+            bindtap="linkParent" 
+            data-openid="{{item._id}}"
+          >
+            <text class="parent-name">{{item.nickName || item.phone || '未设置昵称'}}</text>
+            <text class="parent-phone" wx:if="{{item.phone}}">{{item.phone}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课时卡（仅新增时显示） -->
+    <view wx:if="{{!isEdit}}" class="form-section">
+      <view class="section-title">课时卡</view>
+      
+      <view class="form-item">
+        <label class="label">创建课时卡</label>
+        <switch checked="{{createCard}}" bindchange="onCreateCardChange" color="#07C160" />
+      </view>
+
+      <view wx:if="{{createCard}}">
+        <view class="form-item">
+          <label class="label">套餐名称</label>
+          <input class="input" placeholder="如：标准课时卡" value="{{cardName}}" bindinput="onCardNameInput" />
+        </view>
+
+        <view class="form-row">
+          <view class="form-item flex-1 mr-10">
+            <label class="label">总课时</label>
+            <input class="input" type="number" placeholder="48" value="{{totalHours}}" bindinput="onTotalHoursInput" />
+          </view>
+          <view class="form-item flex-1">
+            <label class="label">赠送课时</label>
+            <input class="input" type="number" placeholder="0" value="{{giftHours}}" bindinput="onGiftHoursInput" />
+          </view>
+        </view>
+
+        <view class="form-row">
+          <view class="form-item flex-1 mr-10">
+            <label class="label">价格</label>
+            <input class="input" type="digit" placeholder="可选" value="{{price}}" bindinput="onPriceInput" />
+          </view>
+          <view class="form-item flex-1">
+            <label class="label">有效期</label>
+            <picker class="picker" mode="date" value="{{expiryDate}}" bindchange="onExpiryDateChange">
+              <view class="picker-value">{{expiryDate || '可选'}}</view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <label class="label">备注</label>
+          <textarea class="textarea" placeholder="备注信息（可选）" value="{{cardRemark}}" bindinput="onCardRemarkInput" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-section">
+      <view class="section-title">备注</view>
+      <textarea class="textarea" placeholder="请输入备注信息" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+  </scroll-view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-bar">
+    <button 
+      class="btn-primary btn-large" 
+      bindtap="submit" 
+      disabled="{{submitting}}"
+      loading="{{submitting}}"
+    >
+      {{isEdit ? '保存修改' : '添加学员'}}
+    </button>
+  </view>
+</view>

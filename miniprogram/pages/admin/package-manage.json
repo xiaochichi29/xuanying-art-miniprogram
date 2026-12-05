@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "套餐管理",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "package-edit": "./package-edit"
+  }
+}

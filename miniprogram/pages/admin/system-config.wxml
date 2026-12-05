@@ -1,0 +1,87 @@
+<view class="system-config-page">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="container">
+    <view class="section">
+      <view class="section-title">课时提醒</view>
+      <view class="setting-item">
+        <view class="setting-left">
+          <text class="setting-label">课时不足提醒阈值</text>
+          <text class="setting-desc">剩余课时低于此数值时提醒家长</text>
+        </view>
+        <input class="setting-input" type="number" value="{{configs.lowHoursWarning}}" data-field="lowHoursWarning" bindinput="onInput"></input>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">考勤设置</view>
+      <view class="setting-item">
+        <view class="setting-left">
+          <text class="setting-label">自动考勤</text>
+          <text class="setting-desc">开启后自动处理考勤</text>
+        </view>
+        <switch checked="{{configs.autoCheckin}}" color="#ff9a9e" data-field="autoCheckin" bindchange="onSwitchChange"></switch>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">营销功能</view>
+      <view class="setting-item">
+        <view class="setting-left">
+          <text class="setting-label">优惠券功能</text>
+          <text class="setting-desc">启用或禁用优惠券</text>
+        </view>
+        <switch checked="{{configs.enableCoupon}}" color="#ff9a9e" data-field="enableCoupon" bindchange="onSwitchChange"></switch>
+      </view>
+      <view class="setting-item">
+        <view class="setting-left">
+          <text class="setting-label">推荐有礼</text>
+          <text class="setting-desc">启用或禁用推荐奖励</text>
+        </view>
+        <switch checked="{{configs.enableRecommend}}" color="#ff9a9e" data-field="enableRecommend" bindchange="onSwitchChange"></switch>
+      </view>
+      <view class="setting-item" wx:if="{{configs.enableRecommend}}">
+        <view class="setting-left">
+          <text class="setting-label">最高推荐奖励</text>
+          <text class="setting-desc">推荐成功最多可获得的金额（元）</text>
+        </view>
+        <input class="setting-input" type="digit" value="{{configs.maxRecommendReward}}" data-field="maxRecommendReward" bindinput="onInput"></input>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">消息提醒</view>
+      <view class="setting-item">
+        <view class="setting-left">
+          <text class="setting-label">上课提醒</text>
+          <text class="setting-desc">是否发送上课提醒消息</text>
+        </view>
+        <switch checked="{{configs.enableClassReminder}}" color="#ff9a9e" data-field="enableClassReminder" bindchange="onSwitchChange"></switch>
+      </view>
+      <view class="setting-item" wx:if="{{configs.enableClassReminder}}">
+        <view class="setting-left">
+          <text class="setting-label">提醒提前时间</text>
+          <text class="setting-desc">上课前多少小时发送提醒</text>
+        </view>
+        <input class="setting-input" type="number" value="{{configs.classReminderHours}}" data-field="classReminderHours" bindinput="onInput"></input>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">日志管理</view>
+      <view class="setting-item">
+        <view class="setting-left">
+          <text class="setting-label">日志保留天数</text>
+          <text class="setting-desc">超过此天数的日志会被自动清理</text>
+        </view>
+        <input class="setting-input" type="number" value="{{configs.maxLogDays}}" data-field="maxLogDays" bindinput="onInput"></input>
+      </view>
+    </view>
+
+    <view class="save-btn-section">
+      <button class="save-btn" bindtap="onSave">保存设置</button>
+    </view>
+  </view>
+</view>
